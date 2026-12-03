@@ -2,18 +2,18 @@
   "groupe": 2,
   "binome": [
     {
-      "nom": "Prénom NOM (membre A)",
+      "nom": "Sana HAMAD",
       "emails_git": [
-        "adresse-git-du-membre-A"
+        "sana.hamad@ensta.fr"
       ],
-      "compte": "leg234-png"
+      "compte": "COMPTE-GITHUB-DE-SANA"
     },
     {
-      "nom": "Prénom NOM (membre B)",
+      "nom": "Emmanuel WANDJI",
       "emails_git": [
-        "adresse-git-du-membre-B"
+        "wandjilegentia@gmail.com"
       ],
-      "compte": "compte-github-du-membre-B"
+      "compte": "leg234-png"
     }
   ],
   "bibliotheque": "uncertainties",
@@ -42,6 +42,6 @@
       "ouverture": "poids ouverts, données et code d entraînement publiés"
     }
   ],
-  "materiel": "à compléter : processeur, RAM, système, GPU ou non",
+  "materiel": "Sana : [processeur, RAM, système, GPU ou non] ; Emmanuel : [processeur, RAM, système, GPU ou non]",
   "reproduction": "python scripts/reproduire.py --rapide"
 }

@@ -1,15 +1,21 @@
 # VérifDoc : assistant de documentation pour `uncertainties`
 
-> Binôme : Prénom NOM, Prénom NOM · Groupe n° 2 · Cours « Grands modèles de langage », 2026
+> Binôme : Sana HAMAD, Emmanuel WANDJI · Groupe n° 2 · Cours « Grands modèles de langage », 2026
+> Dépôt : https://github.com/leg234-png/Assistant_Uncertainties
 
 Un assistant de documentation de la bibliothèque Python [`uncertainties`](https://pypi.org/project/uncertainties/)
 (version 3.2.3, calculs avec propagation des incertitudes) qui **prouve** ce qu'il affirme : il cite la
 documentation, n'invente pas de fonctions, et vérifie son code en l'exécutant dans un bac à sable.
 
-Résultat principal : *à compléter (un chiffre).*
+Résultat principal : *à venir (tag v1.0, 14 décembre).* Objectif visé : passer de plus de 30 % de symboles
+inventés par qwen3:1.7b sans RAG à moins de 5 % avec RAG (hypothèse 1 du plan, `plan/livrable-1-plan.pdf`).
 
 ## Matériel utilisé
-*À compléter* : processeur, RAM, système, GPU ou non. Tous les chiffres du rapport ont été obtenus sur cette machine.
+- Sana HAMAD : *[processeur, RAM, système, GPU ou non : à compléter]*
+- Emmanuel WANDJI : *[processeur, RAM, système, GPU ou non : à compléter]*
+
+Les mesures d'inférence (débit, latence) sont faites sur une seule de ces machines, indiquée dans chaque fichier
+de `resultats/`. L'entraînement LoRA peut se faire sur GPU gratuit (Colab/Kaggle) ; c'est alors précisé.
 
 ## Installation
 ```bash
@@ -23,7 +29,7 @@ python outils/extraire_doc.py uncertainties data/corpus/uncertainties.jsonl
 | Commande | Durée sur notre machine | Ce qu'elle produit |
 |---|---|---|
 | `python scripts/reproduire.py --rapide` | < 5 min | tableaux et figures du rapport à partir de `resultats/` |
-| `python scripts/reproduire.py --complet` | ~ x h | relance toutes les expériences et réécrit `resultats/` |
+| `python scripts/reproduire.py --complet` | à mesurer (estimé 3 à 5 h sur CPU) | relance toutes les expériences et réécrit `resultats/` |
 | `python evaluer.py ...` | secondes | chaque tableau du rapport (voir section 4 du rapport) |
 | `python verifier_depot.py .` | secondes | vérification du dépôt avant chaque jalon |
 
@@ -43,10 +49,34 @@ python outils/extraire_doc.py uncertainties data/corpus/uncertainties.jsonl
 `scripts/reproduire.py`, `resultats/`, `rapport/`.
 
 ## Utilisation
-*À compléter* : exemple de question, de tâche, et sortie obtenue.
+*Interface prévue (non encore implémentée au 3 décembre).*
+
+Question (type `inexistant`) :
+```
+> Comment obtenir l'erreur relative d'une mesure avec UFloat.relative_error ?
+```
+Réponse attendue : *« `UFloat.relative_error` n'existe pas dans uncertainties 3.2.3. On peut calculer
+`x.std_dev / abs(x.nominal_value)` [uncertainties.UFloat.std_dev#0] [uncertainties.UFloat.nominal_value#0]. »*
+
+Tâche de code :
+```
+> Écrire puissance(u, i) qui renvoie P = U·I avec son incertitude, pour U = 12,0 ± 0,1 V et I = 2,00 ± 0,05 A.
+```
+Code attendu, vérifié dans le bac à sable :
+```python
+from uncertainties import ufloat
+def puissance(u, i):
+    return u * i
+p = puissance(ufloat(12.0, 0.1), ufloat(2.00, 0.05))   # 24.0+/-0.6
+```
 
 ## Limites connues
-*À compléter* : ce que le système ne fait pas bien, avec renvoi au rapport.
+Prévues à ce stade (à confirmer par les mesures, voir le rapport) :
+- le corpus fourni est incomplet (par exemple `umath.sin` est absent) : il faut le compléter avant le RAG ;
+- un petit modèle (qwen3:1.7b) peut mal appeler les outils ou inventer des noms proches (`ufloat_from_str`) ;
+- le bac à sable ne peut pas limiter la mémoire de la même façon sous Windows (pas de module `resource`) ;
+- les incertitudes sont propagées au premier ordre : l'assistant ne doit pas présenter ces résultats comme
+  exacts pour des fonctions très non linéaires.
 
 ## Licences
 Code : MIT (fichier LICENSE). Documentation indexée : licence BSD de `uncertainties` (voir data/SOURCES.md).
