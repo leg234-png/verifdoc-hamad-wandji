@@ -42,6 +42,6 @@
       "ouverture": "poids ouverts, données et code d entraînement publiés"
     }
   ],
-  "materiel": "Sana : [processeur, RAM, système, GPU ou non] ; Emmanuel : [processeur, RAM, système, GPU ou non]",
+  "materiel": "Sana : Intel Core i7-13620H (10 cœurs, 16 threads), 32 Go RAM, Windows 11 Pro, GPU NVIDIA GeForce RTX 3050 Laptop 6 Go ; Emmanuel : [processeur, RAM, système, GPU ou non]",
   "reproduction": "python scripts/reproduire.py --rapide"
 }

@@ -1,7 +1,7 @@
 # VérifDoc : assistant de documentation pour `uncertainties`
 
 > Binôme : Sana HAMAD, Emmanuel WANDJI · Groupe n° 2 · Cours « Grands modèles de langage », 2026
-> Dépôt : https://github.com/leg234-png/Assistant_Uncertainties
+> Dépôt : https://github.com/leg234-png/verifdoc-hamad-wandji
 
 Un assistant de documentation de la bibliothèque Python [`uncertainties`](https://pypi.org/project/uncertainties/)
 (version 3.2.3, calculs avec propagation des incertitudes) qui **prouve** ce qu'il affirme : il cite la
@@ -11,7 +11,7 @@ Résultat principal : *à venir (tag v1.0, 14 décembre).* Objectif visé : pass
 inventés par qwen3:1.7b sans RAG à moins de 5 % avec RAG (hypothèse 1 du plan, `plan/livrable-1-plan.pdf`).
 
 ## Matériel utilisé
-- Sana HAMAD : *[processeur, RAM, système, GPU ou non : à compléter]*
+- Sana HAMAD : Intel Core i7-13620H (10 cœurs, 16 threads), 32 Go RAM, Windows 11 Pro, GPU NVIDIA GeForce RTX 3050 Laptop 6 Go
 - Emmanuel WANDJI : *[processeur, RAM, système, GPU ou non : à compléter]*
 
 Les mesures d'inférence (débit, latence) sont faites sur une seule de ces machines, indiquée dans chaque fichier
