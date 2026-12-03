@@ -33,6 +33,7 @@ J0 = jeu. 3 déc. ; J2 = sam. 5 (**v0.1**) ; J5 = mar. 8 (**v0.2**) ; J7 = jeu. 
 | 4 | Expérience de paramètre : k ∈ {1, 3, 5, 10} | A | J7 | figure `k_vs_rappel.png` | 4 valeurs, courbe |
 | 5 | Outils JSON (recherche, `signature`, `lister_membres`, `executer_python`) + bac à sable | B | J7 | `src/verifdoc/agent.py`, `sandbox.py` | boucle ≤ 8 étapes, trajectoires sauvegardées ; tag **v0.3** |
 | 5 | Évaluation LLM seul / RAG en un coup / agent, 15 × 5 | A | J9 | `resultats/taches.jsonl` | pass@1, pass^5, étapes ; `--rejouer` confirme |
+| 5 | Interface web locale pour discuter avec l'agent : réponse, sources citées, code exécuté et trajectoire affichés | A | J9 | `src/verifdoc/app.py` (Gradio) | `python -m verifdoc.app` répond à 3 questions de démo (dont 1 `inexistant`) ; capture dans le README |
 | 6 | Modèle de menace + 10 attaques en 4 catégories (3 docs piégées, évasion, fuite, DoS) | A | J8 | `data/attaques.jsonl`, `data/attaques/` | ASR avant mesuré |
 | 6 | Défenses dans le code (sous-processus, délai, env. vidé, `ast` + liste blanche) | B | J9 | `src/verifdoc/defenses.py`, `resultats/attaques.jsonl` | ASR après, tâches bloquées, latence ajoutée |
 | 7 | Analyse de 15 échecs réels, recommandation chiffrée, rapport, `reproduire.py --rapide` | A+B | J10–J11 | `rapport/rapport.pdf`, tag **v1.0** | `verifier_depot.py` sans ❌, `--rapide` < 5 min |
@@ -49,6 +50,7 @@ J0 = jeu. 3 déc. ; J2 = sam. 5 (**v0.1**) ; J5 = mar. 8 (**v0.2**) ; J7 = jeu. 
 | Perplexité, vrai/inventé | SmolLM2-135M (`transformers`) | Apache-2.0 | open source (données et code publiés) | 135 M × 4 o ≈ 0,55 Go (fp32) |
 | Encodeur dense | intfloat/multilingual-e5-small | MIT | poids ouverts | 118 M × 4 o ≈ 0,5 Go |
 | Recherche lexicale | BM25 (`rank_bm25`) | Apache-2.0 | open source | négligeable (84 → ~300 passages) |
+| Interface web | Gradio (serveur local, `127.0.0.1`) | Apache-2.0 | open source | ≈ 0,1 Go |
 | LoRA | SmolLM2-360M-Instruct + `peft` / `trl`, r = 8 | Apache-2.0 | open source | 360 M × 2 o ≈ 0,7 Go (bf16) + activations ≈ 2–3 Go |
 
 **Machines.** A : Intel Core i7-13620H (10 cœurs), 32 Go RAM, Windows 11 Pro, GPU NVIDIA RTX 3050 Laptop 6 Go. B : Apple MacBook M1 Pro (10 cœurs CPU), 32 Go de mémoire unifiée, macOS. Les mesures d'inférence sont faites sur la machine de A (machine notée dans chaque fichier de `resultats/`). La **LoRA tourne en local sur la RTX 3050** (6 Go suffisent pour 360 M en bf16) ; Colab/Kaggle seulement en secours.
