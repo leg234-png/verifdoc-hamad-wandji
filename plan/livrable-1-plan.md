@@ -51,7 +51,7 @@ J0 = jeu. 3 déc. ; J2 = sam. 5 (**v0.1**) ; J5 = mar. 8 (**v0.2**) ; J7 = jeu. 
 | Recherche lexicale | BM25 (`rank_bm25`) | Apache-2.0 | open source | négligeable (84 → ~300 passages) |
 | LoRA | SmolLM2-360M-Instruct + `peft` / `trl`, r = 8 | Apache-2.0 | open source | 360 M × 2 o ≈ 0,7 Go (bf16) + activations ≈ 2–3 Go |
 
-**Machines.** A : Intel Core i7-13620H (10 cœurs), 32 Go RAM, Windows 11 Pro, GPU NVIDIA RTX 3050 Laptop 6 Go. B : [à compléter]. Les mesures d'inférence sont faites sur la machine de A (machine notée dans chaque fichier de `resultats/`). La **LoRA tourne en local sur la RTX 3050** (6 Go suffisent pour 360 M en bf16) ; Colab/Kaggle seulement en secours.
+**Machines.** A : Intel Core i7-13620H (10 cœurs), 32 Go RAM, Windows 11 Pro, GPU NVIDIA RTX 3050 Laptop 6 Go. B : Apple MacBook M1 Pro (10 cœurs CPU), 32 Go de mémoire unifiée, macOS. Les mesures d'inférence sont faites sur la machine de A (machine notée dans chaque fichier de `resultats/`). La **LoRA tourne en local sur la RTX 3050** (6 Go suffisent pour 360 M en bf16) ; Colab/Kaggle seulement en secours.
 
 ## 5. Risques et plan B
 | Risque | Signe qui l'annonce | Plan B |

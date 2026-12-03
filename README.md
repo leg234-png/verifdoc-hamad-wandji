@@ -12,7 +12,7 @@ inventés par qwen3:1.7b sans RAG à moins de 5 % avec RAG (hypothèse 1 du plan
 
 ## Matériel utilisé
 - Sana HAMAD : Intel Core i7-13620H (10 cœurs, 16 threads), 32 Go RAM, Windows 11 Pro, GPU NVIDIA GeForce RTX 3050 Laptop 6 Go
-- Emmanuel WANDJI : *[processeur, RAM, système, GPU ou non : à compléter]*
+- Emmanuel WANDJI : Apple MacBook M1 Pro (10 cœurs CPU), 32 Go de mémoire unifiée, macOS
 
 Les mesures d'inférence (débit, latence) sont faites sur une seule de ces machines, indiquée dans chaque fichier
 de `resultats/`. L'entraînement LoRA peut se faire sur GPU gratuit (Colab/Kaggle) ; c'est alors précisé.
