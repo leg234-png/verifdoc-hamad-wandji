@@ -1,2 +1,4 @@
 uncertainties==3.2.3
-numpy
+numpy==2.4.6
+tokenizers==0.23.3
+huggingface_hub==2.5.0
