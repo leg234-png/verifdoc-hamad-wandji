@@ -46,7 +46,8 @@ Modèle d'une entrée (titre de niveau 2 commençant par la date, au format `AAA
 ## 2026-12-04 · Membre A · Hypothèse tokenisation (écrite avant la mesure)
 - **Contexte** : les docstrings sont pleines de `0.20+/-0.01`, `1.2(3)e-5`, `ufloat_fromstr`.
 - **Hypothèse (écrite avant la mesure)** : avec le tokenizer Qwen3, les docstrings coûtent au moins 1,4x plus de tokens par mot que la prose anglaise ordinaire ; SmolLM2 (vocabulaire 49k contre 151k) coûte plus de tokens que Qwen3 sur toutes les catégories ; les questions en français coûtent plus que la prose anglaise.
-- **Expérience** : `python scripts/tokenisation.py --prose data/textes/prose_anglaise.txt` (commit : à remplir).
-- **Résultat** : à remplir avec le tableau de `resultats/tokens.jsonl`.
-- **Décision** :
-- **Ce qui nous a surpris** :
+- **Expérience** : `python scripts/tokenisation.py --prose data/textes/prose_anglaise.txt` ; prose de référence : Pride and Prejudice, chapitres 1–5 (Project Gutenberg n° 1342, 5 344 mots) (commit : COMMIT).
+- **Résultat** (`resultats/tokens.jsonl`) : Qwen3 : docstrings 1,60 tokens/mot, guide 2,05, questions FR 1,84, prose 1,35 → docstrings/prose = **1,18×** : hypothèse **réfutée** (seuil 1,4×). Le guide utilisateur atteint 1,52×. SmolLM2 coûte plus que Qwen3 partout (+6 à +31 %), surtout en français (2,41 contre 1,84) : confirmé. En tokens/caractère, docstrings et prose sont presque égales (0,237 contre 0,245). Prompt RAG Qwen3 : 138 / 238 / 338 / 588 tokens pour k = 1 / 3 / 5 / 10, soit ~88 tokens fixes + 50 par extrait.
+- **Découpages commentés** : (1) `0.20+/-0.01` : chaque chiffre est un token, `0.20` en coûte 4 ; seul `+/-` est fusionné. (2) `ufloat_fromstr("1.2(3)e-5")` : la notation compacte éclate en ~12 tokens chez les deux tokenizers, SmolLM2 sépare aussi `_` et `)e`. (3) `uncertainties.umath.sqrt(x)` : Qwen3 garde `.sqrt`, `.um`, SmolLM2 isole chaque `.` (22 tokens contre 16).
+- **Décision** : on garde Qwen3 pour la génération (moins cher en code et en français). Le coût du prompt reste < 600 tokens même à k = 10 : la taille du contexte ne limite pas le choix de k au lot 4. On compte la doc en tokens/caractère plutôt qu'en tokens/mot, la notion de « mot » étant floue dans du code.
+- **Ce qui nous a surpris** : ce ne sont pas les docstrings mais le guide utilisateur (exemples numériques en série) qui coûte le plus ; l'écart docstrings/prose vient surtout du découpage en « mots » courts, pas d'un texte plus cher par caractère.
