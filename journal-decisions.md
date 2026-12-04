@@ -46,8 +46,18 @@ Modèle d'une entrée (titre de niveau 2 commençant par la date, au format `AAA
 ## 2026-12-04 · Membre A · Hypothèse tokenisation (écrite avant la mesure)
 - **Contexte** : les docstrings sont pleines de `0.20+/-0.01`, `1.2(3)e-5`, `ufloat_fromstr`.
 - **Hypothèse (écrite avant la mesure)** : avec le tokenizer Qwen3, les docstrings coûtent au moins 1,4x plus de tokens par mot que la prose anglaise ordinaire ; SmolLM2 (vocabulaire 49k contre 151k) coûte plus de tokens que Qwen3 sur toutes les catégories ; les questions en français coûtent plus que la prose anglaise.
-- **Expérience** : `python scripts/tokenisation.py --prose data/textes/prose_anglaise.txt` ; prose de référence : Pride and Prejudice, chapitres 1–5 (Project Gutenberg n° 1342, 5 344 mots) (commit : COMMIT).
-- **Résultat** (`resultats/tokens.jsonl`) : Qwen3 : docstrings 1,60 tokens/mot, guide 2,05, questions FR 1,84, prose 1,35 → docstrings/prose = **1,18×** : hypothèse **réfutée** (seuil 1,4×). Le guide utilisateur atteint 1,52×. SmolLM2 coûte plus que Qwen3 partout (+6 à +31 %), surtout en français (2,41 contre 1,84) : confirmé. En tokens/caractère, docstrings et prose sont presque égales (0,237 contre 0,245). Prompt RAG Qwen3 : 138 / 238 / 338 / 588 tokens pour k = 1 / 3 / 5 / 10, soit ~88 tokens fixes + 50 par extrait.
-- **Découpages commentés** : (1) `0.20+/-0.01` : chaque chiffre est un token, `0.20` en coûte 4 ; seul `+/-` est fusionné. (2) `ufloat_fromstr("1.2(3)e-5")` : la notation compacte éclate en ~12 tokens chez les deux tokenizers, SmolLM2 sépare aussi `_` et `)e`. (3) `uncertainties.umath.sqrt(x)` : Qwen3 garde `.sqrt`, `.um`, SmolLM2 isole chaque `.` (22 tokens contre 16).
-- **Décision** : on garde Qwen3 pour la génération (moins cher en code et en français). Le coût du prompt reste < 600 tokens même à k = 10 : la taille du contexte ne limite pas le choix de k au lot 4. On compte la doc en tokens/caractère plutôt qu'en tokens/mot, la notion de « mot » étant floue dans du code.
-- **Ce qui nous a surpris** : ce ne sont pas les docstrings mais le guide utilisateur (exemples numériques en série) qui coûte le plus ; l'écart docstrings/prose vient surtout du découpage en « mots » courts, pas d'un texte plus cher par caractère.
+- **Expérience** : `python scripts/recherche.py` (2 découpages x BM25 / dense e5-small / hybride RRF, 10 passages), puis `python scripts/experience_k.py` (k = 1, 3, 5, 10). Commit : b0ded1f.
+- **Résultat** (`resultats/recherche.jsonl`, 18 questions de A avec preuve) :
+
+| config | rappel@1 | rappel@5 | rappel@10 | MRR |
+|---|---|---|---|---|
+| fenetre_bm25 | 0,111 | 0,444 | 0,611 | 0,246 |
+| fenetre_dense | 0,222 | 0,389 | 0,611 | 0,311 |
+| fenetre_hybride | 0,278 | 0,556 | 0,611 | 0,378 |
+| symbole_bm25 | 0,556 | 0,833 | 0,889 | 0,694 |
+| symbole_dense | 0,278 | 0,778 | 0,889 | 0,503 |
+| symbole_hybride | 0,778 | 0,833 | 0,889 | 0,804 |
+
+  Rappel@5 par type (symbole_hybride) : defaut 0,833, exception 0,667, parametre 1,000. Hypothèse 2 **confirmée** : symbole 0,78–0,83 (≥ 0,8 sauf dense seul), fenêtre 0,39–0,56 (≤ 0,6). Figure `resultats/figures/k_vs_rappel.png` : symbole_hybride atteint 0,83 dès k = 3, puis plafonne (0,89 à k = 10) ; les fenêtres ne dépassent jamais 0,61.
+- **Décision** : on garde **découpage par symbole + hybride RRF, k = 3** pour la génération : même rappel qu'à k = 5 (0,83) pour un prompt plus court (~238 tokens Qwen3 contre 338, cf. lot 2) et moins de passages hors sujet pouvant pousser le modèle à inventer. À revérifier avec les 40 questions du binôme.
+- **Ce qui nous a surpris** : le dense multilingue seul est mauvais au rang 1 (0,28 contre 0,56 pour BM25) : les noms exacts de symboles (`correlated_values_norm`) se retrouvent mieux par mots-clés ; c'est l'hybride qui tire parti des deux (rappel@1 0,78). Les questions `exception` restent les plus dures : l'exception est souvent décrite dans la doc d'une autre fonction. Avec 18 questions, un écart de 0,056 = une seule question.
