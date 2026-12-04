@@ -18,3 +18,4 @@ cache/
 sorties_lora/
 .DS_Store
 verification.md
+.cache_rag/
