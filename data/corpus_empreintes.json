@@ -1,0 +1,8 @@
+{
+  "bibliotheque": "uncertainties",
+  "version": "3.2.3",
+  "fichiers": {
+    "guide.jsonl": "e613405fd908d8cf3e1d1ec8e62dcc09179e745d5fbe02eed550952ec0a21bfe",
+    "uncertainties.jsonl": "243aec80bd56a13df56a05633fbceb46afb59d1805835f763a8737f82310b5ad"
+  }
+}
