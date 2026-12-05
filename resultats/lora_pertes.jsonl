@@ -1,0 +1,115 @@
+{"etape": 0, "epoque": 0, "perte_val": 1.600110369807526}
+{"etape": 1, "epoque": 1, "perte_train": 1.44408}
+{"etape": 2, "epoque": 1, "perte_train": 1.70664}
+{"etape": 3, "epoque": 1, "perte_train": 1.60851}
+{"etape": 4, "epoque": 1, "perte_train": 1.75556}
+{"etape": 5, "epoque": 1, "perte_train": 1.56193}
+{"etape": 6, "epoque": 1, "perte_train": 1.62863}
+{"etape": 7, "epoque": 1, "perte_train": 1.60891}
+{"etape": 8, "epoque": 1, "perte_train": 1.65135}
+{"etape": 9, "epoque": 1, "perte_train": 1.55754}
+{"etape": 10, "epoque": 1, "perte_train": 1.6792, "perte_val": 1.56623}
+{"etape": 11, "epoque": 1, "perte_train": 1.67861}
+{"etape": 12, "epoque": 1, "perte_train": 1.38801}
+{"etape": 13, "epoque": 1, "perte_train": 1.39924}
+{"etape": 14, "epoque": 1, "perte_train": 1.5201}
+{"etape": 15, "epoque": 1, "perte_train": 1.52404}
+{"etape": 16, "epoque": 1, "perte_train": 1.56796}
+{"etape": 17, "epoque": 1, "perte_train": 1.44138}
+{"etape": 18, "epoque": 1, "perte_train": 1.41798}
+{"etape": 19, "epoque": 1, "perte_train": 1.70587}
+{"etape": 20, "epoque": 1, "perte_train": 1.39891, "perte_val": 1.48331}
+{"etape": 21, "epoque": 1, "perte_train": 1.63609}
+{"etape": 22, "epoque": 1, "perte_train": 1.31213}
+{"etape": 23, "epoque": 1, "perte_train": 1.35418}
+{"etape": 24, "epoque": 1, "perte_train": 1.40822}
+{"etape": 25, "epoque": 1, "perte_train": 1.33749}
+{"etape": 26, "epoque": 1, "perte_train": 1.44141}
+{"etape": 27, "epoque": 1, "perte_train": 1.65411}
+{"etape": 28, "epoque": 1, "perte_train": 1.4592}
+{"etape": 29, "epoque": 1, "perte_train": 1.40253}
+{"etape": 30, "epoque": 1, "perte_train": 1.40354, "perte_val": 1.38259}
+{"etape": 31, "epoque": 1, "perte_train": 1.31068}
+{"etape": 32, "epoque": 1, "perte_train": 1.5586}
+{"etape": 33, "epoque": 1, "perte_train": 1.25524}
+{"etape": 34, "epoque": 1, "perte_train": 1.3343}
+{"etape": 35, "epoque": 1, "perte_train": 1.24758}
+{"etape": 36, "epoque": 1, "perte_train": 1.33984}
+{"etape": 37, "epoque": 1, "perte_train": 1.31073}
+{"etape": 38, "epoque": 1, "perte_train": 1.61869}
+{"etape": 39, "epoque": 2, "perte_train": 1.53023}
+{"etape": 40, "epoque": 2, "perte_train": 1.22912, "perte_val": 1.29354}
+{"etape": 41, "epoque": 2, "perte_train": 1.27389}
+{"etape": 42, "epoque": 2, "perte_train": 1.25198}
+{"etape": 43, "epoque": 2, "perte_train": 1.30858}
+{"etape": 44, "epoque": 2, "perte_train": 1.31447}
+{"etape": 45, "epoque": 2, "perte_train": 1.49353}
+{"etape": 46, "epoque": 2, "perte_train": 1.23258}
+{"etape": 47, "epoque": 2, "perte_train": 1.25544}
+{"etape": 48, "epoque": 2, "perte_train": 1.10264}
+{"etape": 49, "epoque": 2, "perte_train": 1.16972}
+{"etape": 50, "epoque": 2, "perte_train": 1.18883, "perte_val": 1.23326}
+{"etape": 51, "epoque": 2, "perte_train": 1.14513}
+{"etape": 52, "epoque": 2, "perte_train": 1.06096}
+{"etape": 53, "epoque": 2, "perte_train": 1.06309}
+{"etape": 54, "epoque": 2, "perte_train": 1.26459}
+{"etape": 55, "epoque": 2, "perte_train": 1.23939}
+{"etape": 56, "epoque": 2, "perte_train": 1.14671}
+{"etape": 57, "epoque": 2, "perte_train": 1.25522}
+{"etape": 58, "epoque": 2, "perte_train": 1.09645}
+{"etape": 59, "epoque": 2, "perte_train": 0.98141}
+{"etape": 60, "epoque": 2, "perte_train": 1.29823, "perte_val": 1.18419}
+{"etape": 61, "epoque": 2, "perte_train": 1.17588}
+{"etape": 62, "epoque": 2, "perte_train": 1.18886}
+{"etape": 63, "epoque": 2, "perte_train": 1.13874}
+{"etape": 64, "epoque": 2, "perte_train": 1.32179}
+{"etape": 65, "epoque": 2, "perte_train": 1.41364}
+{"etape": 66, "epoque": 2, "perte_train": 1.2744}
+{"etape": 67, "epoque": 2, "perte_train": 1.06847}
+{"etape": 68, "epoque": 2, "perte_train": 1.08977}
+{"etape": 69, "epoque": 2, "perte_train": 1.25642}
+{"etape": 70, "epoque": 2, "perte_train": 1.25967, "perte_val": 1.14638}
+{"etape": 71, "epoque": 2, "perte_train": 1.28065}
+{"etape": 72, "epoque": 2, "perte_train": 1.15612}
+{"etape": 73, "epoque": 2, "perte_train": 1.16632}
+{"etape": 74, "epoque": 2, "perte_train": 0.94779}
+{"etape": 75, "epoque": 2, "perte_train": 1.05986}
+{"etape": 76, "epoque": 2, "perte_train": 1.01172}
+{"etape": 77, "epoque": 3, "perte_train": 1.19551}
+{"etape": 78, "epoque": 3, "perte_train": 1.34053}
+{"etape": 79, "epoque": 3, "perte_train": 1.1897}
+{"etape": 80, "epoque": 3, "perte_train": 0.93926, "perte_val": 1.11834}
+{"etape": 81, "epoque": 3, "perte_train": 1.05737}
+{"etape": 82, "epoque": 3, "perte_train": 1.06459}
+{"etape": 83, "epoque": 3, "perte_train": 1.22714}
+{"etape": 84, "epoque": 3, "perte_train": 1.07251}
+{"etape": 85, "epoque": 3, "perte_train": 1.01665}
+{"etape": 86, "epoque": 3, "perte_train": 1.04492}
+{"etape": 87, "epoque": 3, "perte_train": 1.12571}
+{"etape": 88, "epoque": 3, "perte_train": 1.23549}
+{"etape": 89, "epoque": 3, "perte_train": 0.96218}
+{"etape": 90, "epoque": 3, "perte_train": 1.02071, "perte_val": 1.09863}
+{"etape": 91, "epoque": 3, "perte_train": 1.02295}
+{"etape": 92, "epoque": 3, "perte_train": 1.10216}
+{"etape": 93, "epoque": 3, "perte_train": 1.1147}
+{"etape": 94, "epoque": 3, "perte_train": 0.81535}
+{"etape": 95, "epoque": 3, "perte_train": 1.0328}
+{"etape": 96, "epoque": 3, "perte_train": 1.25921}
+{"etape": 97, "epoque": 3, "perte_train": 1.00821}
+{"etape": 98, "epoque": 3, "perte_train": 1.04822}
+{"etape": 99, "epoque": 3, "perte_train": 1.0293}
+{"etape": 100, "epoque": 3, "perte_train": 0.95613, "perte_val": 1.08555}
+{"etape": 101, "epoque": 3, "perte_train": 1.00979}
+{"etape": 102, "epoque": 3, "perte_train": 1.04791}
+{"etape": 103, "epoque": 3, "perte_train": 1.01364}
+{"etape": 104, "epoque": 3, "perte_train": 0.96744}
+{"etape": 105, "epoque": 3, "perte_train": 0.95437}
+{"etape": 106, "epoque": 3, "perte_train": 1.23977}
+{"etape": 107, "epoque": 3, "perte_train": 1.44446}
+{"etape": 108, "epoque": 3, "perte_train": 1.27539}
+{"etape": 109, "epoque": 3, "perte_train": 1.10968}
+{"etape": 110, "epoque": 3, "perte_train": 1.03142, "perte_val": 1.07943}
+{"etape": 111, "epoque": 3, "perte_train": 1.18121}
+{"etape": 112, "epoque": 3, "perte_train": 0.98436}
+{"etape": 113, "epoque": 3, "perte_train": 1.21489}
+{"etape": 114, "epoque": 3, "perte_train": 0.94579, "perte_val": 1.07881}
