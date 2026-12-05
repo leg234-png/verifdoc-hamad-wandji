@@ -1,7 +1,7 @@
 # `src/` : code de VérifDoc
 
-Le code du projet vit dans le paquet `src/verifdoc/`. Ce dossier est vide pour l'instant (3 décembre) ; ce
-fichier décrit les modules prévus au plan (`plan/livrable-1-plan.pdf`) et qui les écrit.
+Le code du projet vit dans le paquet `src/verifdoc/`. Ce fichier décrit les modules prévus au plan
+(`plan/livrable-1-plan.pdf`) et qui les écrit ; chaque module détaille sa méthode dans sa docstring.
 
 | Module prévu | Rôle | Lot | Resp. | Jalon |
 |---|---|---|---|---|
@@ -20,7 +20,7 @@ fichier décrit les modules prévus au plan (`plan/livrable-1-plan.pdf`) et qui 
 
 ## Agent et bac à sable (lot 5, B) : mode d'emploi
 
-État au 4 décembre : `outils.py`, `sandbox.py` et `agent.py` sont écrits ; `defenses.py` (lot 6) reste à faire.
+État au 5 décembre : `outils.py`, `sandbox.py`, `agent.py` et `defenses.py` sont écrits.
 
 ```python
 import sys; sys.path.insert(0, "src")
@@ -48,6 +48,31 @@ r = agent.resoudre_tache(tache)                  # tache = une ligne de data/tac
 - **En lot** : `python scripts/lancer_agent.py taches --essais 5 --sortie resultats/taches.jsonl` (ou
   `questions --sortie resultats/generation.jsonl`) écrit au format du kit et sauvegarde les trajectoires
   complètes dans `resultats/trajectoires/<config>.jsonl`.
+
+## Lots 2, 3, 4 et 6 (B) : mode d'emploi
+
+Toutes les commandes se lancent depuis la racine du dépôt, dans l'environnement virtuel.
+
+| Lot | Commande | Produit |
+|---|---|---|
+| 2 | `python src/verifdoc/perplexite.py` | `resultats/ppl.jsonl`, `resultats/ppl_3_tokens.json` (matière du calcul à la main) |
+| 3 | `python scripts/lancer_decodage.py --sortie resultats/taches.jsonl` (ajouter `--penser` pour le mode réflexion) | configurations `llm_seul_qwen3-1.7b_t<T>`, `resultats/figures/passk_temperature.png` |
+| 3 | `python src/verifdoc/lora.py` | `resultats/format.jsonl` (avant / après), `resultats/lora_pertes.jsonl`, `resultats/lora_parametres.json`, `resultats/figures/lora_pertes.png` ; adaptateur dans `sorties_lora/` (non versionné) |
+| 4 | `python scripts/lancer_generation.py --sortie resultats/generation.jsonl` | configurations `llm_seul_qwen3-1.7b_t0` et `rag_symbole_hybride_k3_qwen3-1.7b_t0` |
+| 4 | `python outils/juger_generation.py --juge A` | saisie du jugement humain `exacte` (20 réponses par configuration, mêmes questions partout) |
+| 6 | `python scripts/tester_defenses.py` | `resultats/defenses_tests.json` : faux blocages, code hostile, passages piégés, latence |
+
+Vérification : `python evaluer.py ppl resultats/ppl.jsonl`, `python evaluer.py taches data/taches.jsonl
+resultats/taches.jsonl --rejouer --k 5`, `python evaluer.py format resultats/format.jsonl --bib uncertainties`,
+`python evaluer.py generation data/questions.jsonl resultats/generation.jsonl --bib uncertainties`.
+
+- **`decodage.generer_code(enonce, temperature, graine, passages=None)`** sert aussi à la configuration « RAG en
+  un coup » du lot 5 : passer les passages de `rag.py` dans `passages`.
+- **Défenses** : `Agent(defenses=Defenses())` ; `Defenses(code=False)`, `provenance=False`, `contenu=False` ou
+  `consigne=False` pour les ablations. La provenance compare chaque passage à la documentation épinglée
+  (`data/corpus_empreintes.json`) : si le corpus officiel change, relancer
+  `python -c "import sys; sys.path.insert(0, 'src'); from verifdoc import defenses; defenses.ecrire_empreintes()"`.
+  Les limites des défenses sont listées en tête de `defenses.py`.
 
 ## Conventions
 - Toutes les sorties d'expérience vont dans `resultats/` au format JSONL du kit, avec un champ `config` ;
