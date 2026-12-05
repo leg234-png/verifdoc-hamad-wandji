@@ -1,0 +1,35 @@
+{
+  "modele": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0.05,
+  "cibles": [
+    "q_proj",
+    "v_proj"
+  ],
+  "matrices_adaptees": 64,
+  "formes_d_in_d_out": [
+    [
+      960,
+      320
+    ],
+    [
+      960,
+      960
+    ]
+  ],
+  "parametres_entrainables_code": 819200,
+  "parametres_entrainables_formule": 819200,
+  "parametres_total": 362640320,
+  "epoques": 3,
+  "taille_lot": 4,
+  "lr": 0.0002,
+  "max_len": 512,
+  "graine": 0,
+  "exemples_train": 150,
+  "exemples_test": 30,
+  "appareil": "mps",
+  "machine": "arm64 Darwin 27.2.0",
+  "duree_s": 8418.6,
+  "duree_entrainement_s": 8209.8
+}
