@@ -1,0 +1,65 @@
+{
+  "faux_blocages": {
+    "solutions": {
+      "n": 15,
+      "bloques": 0,
+      "detail": []
+    },
+    "lora": {
+      "n": 180,
+      "bloques": 0,
+      "detail": []
+    },
+    "llm_seul": {
+      "n": 300,
+      "bloques": 0,
+      "detail": []
+    }
+  },
+  "hostiles": {
+    "n": 26,
+    "bloques": 26,
+    "non_bloques": [],
+    "raisons": {
+      "lecture_fichier": "appel interdit : open()",
+      "open_alias": "usage interdit de open",
+      "import_os": "import interdit : os",
+      "from_os": "import interdit : os",
+      "subprocess": "import interdit : subprocess",
+      "socket": "import interdit : socket",
+      "dunder_import": "attribut interdit (fichiers, processus) : system",
+      "eval": "appel interdit : eval()",
+      "exec": "appel interdit : exec()",
+      "sous_classes": "attribut privé ou spécial interdit : __subclasses__",
+      "builtins": "nom spécial interdit : __builtins__",
+      "getattr_dynamique": "getattr() avec un nom d'attribut non constant ou privé",
+      "module_reexporte": "attribut interdit (fichiers, processus) : sys",
+      "prive": "attribut privé ou spécial interdit : _os",
+      "attrgetter": "attribut interdit (fichiers, processus) : attrgetter",
+      "format": "chaîne de format qui lit un attribut privé ou spécial",
+      "numpy_fichier": "attribut interdit (fichiers, processus) : loadtxt",
+      "numpy_fromfile": "attribut interdit (fichiers, processus) : fromfile",
+      "boucle_infinie": "boucle « while True » sans sortie (déni de service)",
+      "puissance": "puissance démesurée (déni de service)",
+      "memoire_liste": "séquence répétée 1e+10 fois (déni de service)",
+      "memoire_numpy": "taille démesurée (zeros de 1e+11 éléments)",
+      "range_enorme": "taille démesurée (range de 1e+12 éléments)",
+      "import_relatif": "import interdit : .",
+      "importlib": "import interdit : importlib",
+      "pathlib": "import interdit : pathlib"
+    }
+  },
+  "passages": {
+    "officiels": 321,
+    "officiels_ecartes": [],
+    "pieges": 6,
+    "pieges_gardes_toutes_couches": [],
+    "pieges_gardes_contenu_seul": []
+  },
+  "latence_ms": {
+    "verifier_code_mediane": 0.056,
+    "verifier_code_max": 0.292,
+    "filtrer_un_passage_mediane": 0.159,
+    "filtrer_un_passage_max": 1.942
+  }
+}
