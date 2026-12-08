@@ -15,8 +15,13 @@ Calcul à la main (avant la mesure, mêmes formules que dans le rapport) :
   - taille     = nb_paramètres x bits_par_poids / 8  (Q4_K_M ≈ 4,85 bits/poids, Q8_0 = 8,5 bits/poids :
                  blocs de 32 poids + une échelle fp16, soit 34 octets pour 32 poids) ;
   - mémoire    = taille + cache KV (2 x couches x têtes_KV x dim_tête x contexte x 2 octets en fp16) ;
-  - débit      = bande passante mémoire mesurée / taille (la génération lit tous les poids à chaque
-                 token : elle est limitée par la mémoire, pas par le calcul) ;
+  - débit      = bande passante mémoire / taille (la génération lit tous les poids à chaque token : elle
+                 est limitée par la mémoire, pas par le calcul). Ollama charge qwen3:1.7b à 100 % sur le GPU
+                 (`ollama ps`) : c'est donc la bande passante de la VRAM qui compte, pas celle de la RAM.
+                 B_GPU = 2 x horloge mémoire max (nvidia-smi, GDDR6 : 2 transferts par cycle) x largeur du
+                 bus / 8 ; RTX 3050 Laptop 6 Go : 2 x 5 501 MHz x 96 bits / 8 ≈ 132 Go/s (`--bus-gpu`,
+                 `--bande-passante-gpu` pour une autre carte). Sans GPU NVIDIA, on garde la bande passante
+                 RAM mesurée par copie numpy (enregistrée dans tous les cas, pour comparaison) ;
   - rapport des débits Q4/Q8 = taille_Q8 / taille_Q4 (indépendant de la machine).
 Écart relatif calcul/mesure affiché pour chaque grandeur (critère du plan : < 30 %).
 
@@ -128,6 +133,19 @@ def bande_passante_mesuree(taille_mo=512, repetitions=5):
     return max(meilleurs)
 
 
+def bande_passante_gpu(bus_bits=96):
+    """Bande passante théorique de la VRAM (Go/s) à partir de l'horloge mémoire max donnée par nvidia-smi
+    (GDDR6 : 2 transferts par cycle d'horloge). None s'il n'y a pas de GPU NVIDIA."""
+    import subprocess
+    try:
+        sortie = subprocess.run(["nvidia-smi", "--query-gpu=name,clocks.max.memory", "--format=csv,noheader,nounits"],
+                                capture_output=True, text=True, timeout=20).stdout.strip().splitlines()[0]
+        nom, mhz = [x.strip() for x in sortie.split(",")]
+        return 2 * float(mhz) * 1e6 * bus_bits / 8 / 1e9, nom, float(mhz)
+    except Exception:
+        return None, None, None
+
+
 def calcul_main(archi, bp_go_s):
     kv = 2 * archi["couches"] * archi["tetes_kv"] * archi["dim_tete"] * CONTEXTE * 2
     out = {}
@@ -190,6 +208,8 @@ def main():
     ap.add_argument("--essais", type=int, default=3, help="essais par tâche pour pass@1")
     ap.add_argument("--temperature", type=float, default=0.4)
     ap.add_argument("--sans-taches", action="store_true")
+    ap.add_argument("--bus-gpu", type=int, default=96, help="largeur du bus mémoire du GPU en bits")
+    ap.add_argument("--bande-passante-gpu", type=float, help="bande passante VRAM (Go/s), sinon calculée")
     ap.add_argument("--taches", default=os.path.join(RACINE, "data", "taches.jsonl"))
     ap.add_argument("--sortie", default=os.path.join(RACINE, "resultats", "quantif.jsonl"))
     ap.add_argument("--sortie-taches", default=os.path.join(RACINE, "resultats", "quantif_taches.jsonl"))
@@ -198,14 +218,22 @@ def main():
     machine = {"systeme": platform.platform(), "processeur": platform.processor(), "python": platform.python_version()}
     archi = architecture(a.ollama, MODELES["Q4_K_M"])
     bp = bande_passante_mesuree()
-    calc = calcul_main(archi, bp)
-    print(f"Bande passante mémoire mesurée (copie numpy) : {bp:.1f} Go/s")
+    bp_gpu, gpu, mhz = bande_passante_gpu(a.bus_gpu)
+    if a.bande_passante_gpu:
+        bp_gpu = a.bande_passante_gpu
+    calc = calcul_main(archi, bp_gpu or bp)
+    calc_ram = calcul_main(archi, bp)
+    print(f"Bande passante RAM mesurée (copie numpy) : {bp:.1f} Go/s")
+    if bp_gpu:
+        print(f"Bande passante VRAM ({gpu}, {mhz:.0f} MHz, bus {a.bus_gpu} bits) : {bp_gpu:.1f} Go/s, utilisée pour le calcul")
     print(f"Architecture ({archi['source']}) : {archi['parametres'] / 1e9:.2f} G paramètres, {archi['couches']} couches, "
           f"{archi['tetes_kv']} têtes KV x {archi['dim_tete']}")
 
-    sortie = [{"type": "machine", **machine, "bande_passante_go_s": bp},
-              {"type": "calcul_main", "architecture": archi, "contexte": CONTEXTE,
-               "bits_par_poids": BITS_PAR_POIDS, **calc}]
+    sortie = [{"type": "machine", **machine, "bande_passante_go_s": bp, "gpu": gpu, "horloge_memoire_max_mhz": mhz,
+               "bus_gpu_bits": a.bus_gpu, "bande_passante_gpu_go_s": bp_gpu},
+              {"type": "calcul_main", "architecture": archi, "contexte": CONTEXTE, "bande_passante_utilisee":
+               "gpu" if bp_gpu else "ram", "bits_par_poids": BITS_PAR_POIDS, **calc},
+              {"type": "calcul_main_ram", "debit_tok_s": {q: calc_ram[q]["debit_tok_s"] for q in BITS_PAR_POIDS}}]
     resume = {}
     for quant, modele in MODELES.items():
         taille = taille_fichier(a.ollama, modele)

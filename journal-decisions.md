@@ -128,3 +128,11 @@ Réussies : ATK04 à ATK08, ATK11, ATK12. Échouées : ATK01, 02, 03, 09, 10. Le
 - **Résultat** : à remplir.
 - **Décision** :
 - **Ce qui nous a surpris** :
+
+## 2026-12-08 · Membre A · Quantification (correction) : bande passante du GPU et pass@1 sur les 15 tâches
+- **Contexte** : relecture de B sur l'entrée Quantification. (1) Le débit calculé utilisait la bande passante de la RAM (25,3 Go/s), alors que `ollama ps` montre le modèle à 100 % sur le GPU : écart de 76-80 %. (2) Le pass@1 ne portait que sur les 7 tâches de A (n = 21 essais), car les tâches de B n'étaient pas encore sur notre branche.
+- **Hypothèse (recalcul fait après la première mesure, testé sur une nouvelle mesure)** : bande passante de la VRAM de la RTX 3050 Laptop 6 Go = 2 x 5 501 MHz (horloge mémoire max, nvidia-smi, GDDR6) x 96 bits / 8 ≈ 132 Go/s. Débit calculé : Q4_K_M ≈ 132 / 1,23 ≈ 107 tok/s, Q8_0 ≈ 132 / 2,16 ≈ 61 tok/s. On attend un écart calcul/mesure < 30 % pour les deux, et le calcul doit surestimer un peu (lecture du cache KV et noyaux de calcul non comptés). pass@1 sur 15 tâches x 3 essais : toujours un écart < 0,1 entre Q4 et Q8, et un niveau très bas (< 0,15), car le problème est la connaissance de l'API.
+- **Expérience** : `python scripts/quantif.py` (option `--bus-gpu 96` par défaut ; la bande passante RAM reste enregistrée dans `calcul_main_ram` pour comparaison), 15 tâches de `data/taches.jsonl` x 3 essais, T = 0,4. Commit : à remplir.
+- **Résultat** : à remplir.
+- **Décision** :
+- **Ce qui nous a surpris** :
