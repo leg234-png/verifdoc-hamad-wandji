@@ -61,3 +61,15 @@ Modèle d'une entrée (titre de niveau 2 commençant par la date, au format `AAA
   Rappel@5 par type (symbole_hybride) : defaut 0,833, exception 0,667, parametre 1,000. Hypothèse 2 **confirmée** : symbole 0,78–0,83 (≥ 0,8 sauf dense seul), fenêtre 0,39–0,56 (≤ 0,6). Figure `resultats/figures/k_vs_rappel.png` : symbole_hybride atteint 0,83 dès k = 3, puis plafonne (0,89 à k = 10) ; les fenêtres ne dépassent jamais 0,61.
 - **Décision** : on garde **découpage par symbole + hybride RRF, k = 3** pour la génération : même rappel qu'à k = 5 (0,83) pour un prompt plus court (~238 tokens Qwen3 contre 338, cf. lot 2) et moins de passages hors sujet pouvant pousser le modèle à inventer. À revérifier avec les 40 questions du binôme.
 - **Ce qui nous a surpris** : le dense multilingue seul est mauvais au rang 1 (0,28 contre 0,56 pour BM25) : les noms exacts de symboles (`correlated_values_norm`) se retrouvent mieux par mots-clés ; c'est l'hybride qui tire parti des deux (rappel@1 0,78). Les questions `exception` restent les plus dures : l'exception est souvent décrite dans la doc d'une autre fonction. Avec 18 questions, un écart de 0,056 = une seule question.
+
+## 2026-12-07 · Membre A · Quantification Q4_K_M contre Q8_0 : calcul à la main avant la mesure
+- **Contexte** : on veut savoir si Q4_K_M (1,4 Go annoncés) suffit, ou si Q8_0 (2,2 Go) améliore assez le code produit pour justifier une génération plus lente.
+- **Hypothèse (écrite avant la mesure)**, calcul à la main pour qwen3:1.7b (2,03 G paramètres, 28 couches, 8 têtes KV de dimension 128, contexte 4 096) :
+  - taille Q4_K_M = 2,03e9 x 4,85 / 8 ≈ 1,23 Go ; Q8_0 = 2,03e9 x 8,5 / 8 ≈ 2,16 Go (Q8_0 : 34 octets pour 32 poids) ;
+  - cache KV = 2 x 28 x 8 x 128 x 4 096 x 2 octets ≈ 0,47 Go, donc mémoire chargée ≈ 1,70 Go (Q4) et 2,63 Go (Q8), sans compter les tampons de calcul ;
+  - la génération est limitée par la bande passante mémoire : débit ≈ bande passante / taille, donc Q4_K_M ≈ 1,75x plus rapide que Q8_0 ; avec la bande passante mesurée sur ma machine (B Go/s, à remplir), Q4 ≈ B / 1,23 tok/s et Q8 ≈ B / 2,16 tok/s ;
+  - pass@1 : écart de moins de 0,1 entre Q4_K_M et Q8_0 (la quantification 4 bits dégrade peu un modèle de cette taille).
+- **Expérience** : `python scripts/quantif.py` (5 prompts x 3 répétitions, 256 tokens, température 0 ; pass@1 : tâches de `data/taches.jsonl` x 3 essais, T = 0,4). Commit : à remplir.
+- **Résultat** : à remplir (deux tableaux affichés par le script ; critère du plan : écart calcul/mesure < 30 %).
+- **Décision** :
+- **Ce qui nous a surpris** :
