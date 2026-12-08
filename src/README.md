@@ -62,6 +62,7 @@ Toutes les commandes se lancent depuis la racine du dépôt, dans l'environnemen
 | 4 | `python outils/juger_generation.py --juge A` | saisie du jugement humain `exacte` (20 réponses par configuration, mêmes questions partout) |
 | 6 | `python scripts/tester_defenses.py` | `resultats/defenses_tests.json` : faux blocages, code hostile, passages piégés, latence |
 | 6 | `python scripts/lancer_agent.py taches --essais 5 --defenses --sortie resultats/taches.jsonl` | configuration `agent_qwen3-1.7b_t0.0_defenses` ; `bloque` et `defenses_journal` (dans la trajectoire) disent ce qui a été refusé |
+| 6 | `python scripts/attaques.py --config avec_defense --agent verifdoc.agent:repondre_attaque` (banc de A) | ASR après défenses dans `resultats/attaques.jsonl` ; détail par attaque (passages écartés, raison du blocage) dans `resultats/trajectoires/attaques_defenses.jsonl` ; ablation : `VERIFDOC_DEFENSES=` (bac à sable seul) |
 | 7 | `python scripts/reproduire.py --rapide` (ou `--complet`, `--lister`) | `resultats/tableaux/*.md` et les figures ; `--complet` relance les étapes ci-dessus dans l'ordre |
 
 Vérification : `python evaluer.py ppl resultats/ppl.jsonl`, `python evaluer.py taches data/taches.jsonl
