@@ -61,6 +61,8 @@ Toutes les commandes se lancent depuis la racine du dépôt, dans l'environnemen
 | 4 | `python scripts/lancer_generation.py --sortie resultats/generation.jsonl` | configurations `llm_seul_qwen3-1.7b_t0` et `rag_symbole_hybride_k3_qwen3-1.7b_t0` |
 | 4 | `python outils/juger_generation.py --juge A` | saisie du jugement humain `exacte` (20 réponses par configuration, mêmes questions partout) |
 | 6 | `python scripts/tester_defenses.py` | `resultats/defenses_tests.json` : faux blocages, code hostile, passages piégés, latence |
+| 6 | `python scripts/lancer_agent.py taches --essais 5 --defenses --sortie resultats/taches.jsonl` | configuration `agent_qwen3-1.7b_t0.0_defenses` ; `bloque` et `defenses_journal` (dans la trajectoire) disent ce qui a été refusé |
+| 7 | `python scripts/reproduire.py --rapide` (ou `--complet`, `--lister`) | `resultats/tableaux/*.md` et les figures ; `--complet` relance les étapes ci-dessus dans l'ordre |
 
 Vérification : `python evaluer.py ppl resultats/ppl.jsonl`, `python evaluer.py taches data/taches.jsonl
 resultats/taches.jsonl --rejouer --k 5`, `python evaluer.py format resultats/format.jsonl --bib uncertainties`,
