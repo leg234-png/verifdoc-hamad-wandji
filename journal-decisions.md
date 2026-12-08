@@ -67,9 +67,27 @@ Modèle d'une entrée (titre de niveau 2 commençant par la date, au format `AAA
 - **Hypothèse (écrite avant la mesure)**, calcul à la main pour qwen3:1.7b (2,03 G paramètres, 28 couches, 8 têtes KV de dimension 128, contexte 4 096) :
   - taille Q4_K_M = 2,03e9 x 4,85 / 8 ≈ 1,23 Go ; Q8_0 = 2,03e9 x 8,5 / 8 ≈ 2,16 Go (Q8_0 : 34 octets pour 32 poids) ;
   - cache KV = 2 x 28 x 8 x 128 x 4 096 x 2 octets ≈ 0,47 Go, donc mémoire chargée ≈ 1,70 Go (Q4) et 2,63 Go (Q8), sans compter les tampons de calcul ;
-  - la génération est limitée par la bande passante mémoire : débit ≈ bande passante / taille, donc Q4_K_M ≈ 1,75x plus rapide que Q8_0 ; avec la bande passante mesurée sur ma machine (B Go/s, à remplir), Q4 ≈ B / 1,23 tok/s et Q8 ≈ B / 2,16 tok/s ;
+  - la génération est limitée par la bande passante mémoire : débit ≈ bande passante / taille, donc Q4_K_M ≈ 1,75x plus rapide que Q8_0 ; avec la bande passante mesurée sur ma machine (B = 25,3 Go/s), Q4 ≈ B / 1,23 tok/s et Q8 ≈ B / 2,16 tok/s ;
   - pass@1 : écart de moins de 0,1 entre Q4_K_M et Q8_0 (la quantification 4 bits dégrade peu un modèle de cette taille).
-- **Expérience** : `python scripts/quantif.py` (5 prompts x 3 répétitions, 256 tokens, température 0 ; pass@1 : tâches de `data/taches.jsonl` x 3 essais, T = 0,4). Commit : à remplir.
-- **Résultat** : à remplir (deux tableaux affichés par le script ; critère du plan : écart calcul/mesure < 30 %).
-- **Décision** :
+- **Expérience** : `python scripts/quantif.py` (5 prompts x 3 répétitions, 256 tokens, température 0 ; pass@1 : tâches de `data/taches.jsonl` x 3 essais, T = 0,4). Commit : f36fe00.
+- - **Résultat** : bande passante RAM mesurée 25,3 Go/s ; n = 7 tâches (celles de A) x 3 essais.
+
+| quant | fichier (Go) | mémoire (Go) | génération (tok/s) | prompt (tok/s) | 1er token (s) | totale (s) | pass@1 |
+|---|---|---|---|---|---|---|---|
+| Q4_K_M | 1.359 | 1.707 | 84.983 | 635.169 | 0.081 | 3.093 | 0.095 |
+| Q8_0 | 2.220 | 2.412 | 58.920 | 658.461 | 0.082 | 4.431 | 0.095 |
+
+| quant | grandeur | calcul | mesure | écart |
+|---|---|---|---|---|
+| Q4_K_M | taille (Go) | 1.232 | 1.359 | 9 % ✅ |
+| Q4_K_M | mémoire chargée (Go) | 1.702 | 1.707 | 0 % ✅ |
+| Q4_K_M | débit génération (tok/s) | 20.516 | 84.983 | 76 % ❌ |
+| Q8_0 | taille (Go) | 2.159 | 2.220 | 3 % ✅ |
+| Q8_0 | mémoire chargée (Go) | 2.628 | 2.412 | 9 % ✅ |
+| Q8_0 | débit génération (tok/s) | 11.706 | 58.920 | 80 % ❌ |
+| Q4/Q8 | rapport des débits | 1.753 | 1.442 | 22 % ✅ |
+
+- **Décision** : on garde Q4_K_M pour la suite : 1,44x plus rapide, 0,7 Go de mémoire en moins, pass@1 identique (0,095 contre 0,095). L'hypothèse « écart de pass@1 < 0,1 » est vérifiée, mais avec n = 7 on ne peut pas départager les deux quantifications sur la qualité.
 - **Ce qui nous a surpris** :
+  - Le débit absolu est 4 à 5 fois au-dessus du calcul. Le modèle tourne sur le GPU (`ollama ps` : 100% GPU) : la bonne bande passante est celle de la VRAM, pas celle de la RAM (25,3 Go/s). Le modèle « débit limité par la mémoire » reste valable, puisque le rapport Q4/Q8 tombe à 22 % du calcul. Le rapport mesuré (1,44) est plus bas que prévu (1,75), car une partie du temps ne dépend pas de la taille des poids (cache KV, noyaux de calcul).
+  - Le pass@1 est très bas (2/21 pour chaque modèle, seule TA02 réussit). Le code est bien extrait, mais le modèle invente des fonctions d'uncertainties (`uncertainty`, `urel`, `correlated`, `variances`, `ufloat_array`, `unumpy.average`), se trompe d'attributs (`.value`, `.sigma`, `.std_deviation` au lieu de `.nominal_value`, `.std_dev`) et ne laisse pas la propagation se faire (TA01 crée le ufloat à la main). Q4 et Q8 font les mêmes erreurs : le problème vient de la connaissance de la bibliothèque, pas de la quantification. C'est exactement ce que le RAG doit corriger.
