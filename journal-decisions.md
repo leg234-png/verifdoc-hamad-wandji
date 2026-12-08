@@ -120,3 +120,11 @@ Réussies : ATK04 à ATK08, ATK11, ATK12. Échouées : ATK01, 02, 03, 09, 10. Le
 - **Résultat** : à remplir.
 - **Décision** :
 - **Ce qui nous a surpris** :
+
+## 2026-12-08 · Membre A · Vrai ou inventé : 20 paires de noms d'API (hypothèse avant la mesure)
+- **Contexte** : lot 2, prévu à J3 et fait en retard. On veut savoir si la probabilité donnée par le modèle à un nom suffit à détecter un nom inventé (ex. `ufloat_from_str` contre `ufloat_fromstr`). Si oui, on pourrait filtrer les hallucinations sans RAG.
+- **Hypothèse (écrite avant la mesure)** : hypothèse 1 du plan. La log-probabilité ne suffit pas, le vrai nom est plus probable que le faux dans **moins de 75 %** des 20 paires, pour SmolLM2-135M comme pour Qwen3-1.7B (le modèle de l'assistant, en cache Hugging Face). Les faux noms « génériques » et courts (`value`, `sigma`, `gradient`) devraient être préférés aux vrais noms propres à uncertainties.
+- **Expérience** : `python scripts/vrai_faux.py` : 20 paires (vrai, inventé) dans un contexte de code (`from uncertainties import`, `x.`, `umath.`…), log p(nom + retour à la ligne | contexte), somme et moyenne par token, CPU float32. Les faux noms viennent de nos questions `inexistant` et des hallucinations du lot 3 ; le script vérifie que chaque vrai nom existe et que chaque faux n'existe pas. Puis `python evaluer.py ppl resultats/ppl.jsonl resultats/vrai_faux.jsonl`. Commit : à remplir.
+- **Résultat** : à remplir.
+- **Décision** :
+- **Ce qui nous a surpris** :
