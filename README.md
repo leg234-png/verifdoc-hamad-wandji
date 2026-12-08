@@ -28,8 +28,9 @@ python outils/extraire_doc.py uncertainties data/corpus/uncertainties.jsonl
 ## Reproduction
 | Commande | Durée sur notre machine | Ce qu'elle produit |
 |---|---|---|
-| `python scripts/reproduire.py --rapide` | < 5 min | tableaux et figures du rapport à partir de `resultats/` |
-| `python scripts/reproduire.py --complet` | à mesurer (estimé 3 à 5 h sur CPU) | relance toutes les expériences et réécrit `resultats/` |
+| `python scripts/reproduire.py --rapide` | 3 s (45 s avec `--rejouer`) | tableaux du rapport dans `resultats/tableaux/` (tous réunis dans `tout.md`) et figures dans `resultats/figures/`, à partir de `resultats/` |
+| `python scripts/reproduire.py --complet` | 4 à 5 h (dont LoRA 2 h 20, décodage avec réflexion 1 h 45) | relance toutes les expériences ; les anciens résultats vont dans `resultats/archives/` |
+| `python scripts/reproduire.py --lister` | immédiat | étapes prêtes, fichiers absents, expériences encore sans script |
 | `python evaluer.py ...` | secondes | chaque tableau du rapport (voir section 4 du rapport) |
 | `python verifier_depot.py .` | secondes | vérification du dépôt avant chaque jalon |
 

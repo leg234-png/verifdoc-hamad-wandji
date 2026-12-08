@@ -1,0 +1,33 @@
+{
+  "modele": "SmolLM2-135M",
+  "phrase": "from uncertainties import ufloat",
+  "tokens": [
+    "from",
+    "Ġuncertainties",
+    "Ġimport",
+    "Ġu",
+    "float"
+  ],
+  "trois_derniers_tokens": [
+    {
+      "token": "Ġimport",
+      "contexte": "<|endoftext|>from uncertainties",
+      "probabilite": 0.8090996852388218,
+      "log_p": -0.2118331491947174
+    },
+    {
+      "token": "Ġu",
+      "contexte": "<|endoftext|>from uncertainties import",
+      "probabilite": 0.0023299994108661425,
+      "log_p": -6.061887264251709
+    },
+    {
+      "token": "float",
+      "contexte": "<|endoftext|>from uncertainties import u",
+      "probabilite": 0.010480249165769272,
+      "log_p": -4.558262825012207
+    }
+  ],
+  "perplexite_calculee_par_le_code": 36.99049839336956,
+  "note": "à refaire à la main dans le rapport : PPL = exp(-(log p1 + log p2 + log p3) / 3)"
+}
