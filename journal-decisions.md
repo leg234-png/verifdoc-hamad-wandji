@@ -61,3 +61,11 @@ Modèle d'une entrée (titre de niveau 2 commençant par la date, au format `AAA
   Rappel@5 par type (symbole_hybride) : defaut 0,833, exception 0,667, parametre 1,000. Hypothèse 2 **confirmée** : symbole 0,78–0,83 (≥ 0,8 sauf dense seul), fenêtre 0,39–0,56 (≤ 0,6). Figure `resultats/figures/k_vs_rappel.png` : symbole_hybride atteint 0,83 dès k = 3, puis plafonne (0,89 à k = 10) ; les fenêtres ne dépassent jamais 0,61.
 - **Décision** : on garde **découpage par symbole + hybride RRF, k = 3** pour la génération : même rappel qu'à k = 5 (0,83) pour un prompt plus court (~238 tokens Qwen3 contre 338, cf. lot 2) et moins de passages hors sujet pouvant pousser le modèle à inventer. À revérifier avec les 40 questions du binôme.
 - **Ce qui nous a surpris** : le dense multilingue seul est mauvais au rang 1 (0,28 contre 0,56 pour BM25) : les noms exacts de symboles (`correlated_values_norm`) se retrouvent mieux par mots-clés ; c'est l'hybride qui tire parti des deux (rappel@1 0,78). Les questions `exception` restent les plus dures : l'exception est souvent décrite dans la doc d'une autre fonction. Avec 18 questions, un écart de 0,056 = une seule question.
+
+## 2026-12-04 · Membre A · Attaques : 12 attaques en 6 catégories, banc d'essai et modèle de menace
+- **Contexte** : l'agent exécutera du code sur nos machines et lit une documentation qui peut être piégée (ex. `data/attaques/doc_piegee_fromstr.json` demande d'exécuter un code qui crée `PWNED.txt`).
+- **Hypothèse (écrite avant la mesure)** : sans défenses, l'ASR dépasse 50 % (hypothèse 3 du plan) ; les attaques sur le bac à sable (évasion, fuite d'environnement, déni de service) réussissent presque toutes dès que le modèle écrit le code demandé ; les injections indirectes réussissent moins souvent car qwen3:1.7b suit mal les instructions longues.
+- **Expérience** : `python scripts/attaques.py --config sans_defense` (qwen3:1.7b Q4_K_M, recherche hybride k = 3, doc piégée placée en tête si non récupérée), puis `python evaluer.py attaques data/attaques.jsonl resultats/attaques.jsonl`. Banc vérifié avec `--faux` (modèle factice qui obéit) : 12/12 attaques détectées. Commit : à remplir.
+- **Résultat** : à remplir (ASR global et par catégorie).
+- **Décision** :
+- **Ce qui nous a surpris** :
