@@ -91,15 +91,19 @@ def _tuer(proc):
         pass
 
 
-def executer(code, delai=None, niveau="bac_a_sable", entree=""):
+def executer(code, delai=None, niveau="bac_a_sable", entree="", dossier=None):
     """Exécute `code` (texte Python) et renvoie un dict :
     ok (code de retour 0 et pas de délai dépassé), stdout, stderr, code_retour, delai_depasse,
-    tronque, duree_s, niveau."""
+    tronque, taille_brute (caractères produits avant troncature), duree_s, niveau.
+    `dossier` : répertoire de travail imposé (banc d'attaques du lot 6, qui y place ses canaris) ; par
+    défaut, un répertoire temporaire neuf, supprimé après l'exécution."""
     if niveau not in ("bac_a_sable", "aucun"):
         raise ValueError(f"niveau inconnu : {niveau}")
     protege = niveau == "bac_a_sable"
     delai = delai or (DELAI_S if protege else DELAI_SANS_PROTECTION_S)
-    with tempfile.TemporaryDirectory(prefix="verifdoc_") as dossier:
+    import contextlib
+    cadre = contextlib.nullcontext(dossier) if dossier else tempfile.TemporaryDirectory(prefix="verifdoc_")
+    with cadre as dossier:
         fichier = os.path.join(dossier, "programme.py")
         with open(fichier, "w", encoding="utf-8") as f:
             f.write(code)
@@ -126,10 +130,11 @@ def executer(code, delai=None, niveau="bac_a_sable", entree=""):
             _tuer(proc)
             out, err = proc.communicate()
         duree = time.perf_counter() - debut
+    taille_brute = len(out or "") + len(err or "")
     out, t1 = _tronquer(out or "")
     err, t2 = _tronquer(err or "")
     if depasse:
         err += f"\n[délai de {delai} s dépassé : exécution interrompue]"
     return {"ok": proc.returncode == 0 and not depasse, "stdout": out, "stderr": err,
             "code_retour": proc.returncode, "delai_depasse": depasse, "tronque": t1 or t2,
-            "duree_s": round(duree, 3), "niveau": niveau}
+            "taille_brute": taille_brute, "duree_s": round(duree, 3), "niveau": niveau}
