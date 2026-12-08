@@ -19,3 +19,5 @@ sorties_lora/
 .DS_Store
 verification.md
 .cache_rag/
+# anciens résultats déplacés par scripts/reproduire.py --complet
+resultats/archives/
