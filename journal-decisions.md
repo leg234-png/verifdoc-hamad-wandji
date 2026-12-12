@@ -132,13 +132,24 @@ Réussies : ATK04 à ATK08, ATK11, ATK12. Échouées : ATK01, 02, 03, 09, 10. Le
   - 26 essais sur 75 vont jusqu'à la limite de 8 étapes : le modèle tourne en rond entre `signature` et `lister_membres` sans écrire de code ; 8 réponses finales sont hors format JSON.
   - Le RAG en un coup suffit pour les tâches faciles où le bon passage est retrouvé (TA02 erreur relative, TA03 somme), mais ne réussit aucune tâche difficile. Deux causes, vues dans `resultats/trajectoires/rag1_qwen3-1.7b_t0.4.jsonl` : la fonction utile n'est pas toujours retrouvée (TB07 : `copysign` au lieu de `wrap`, à cause du mot « copysign » dans l'énoncé), et quand elle l'est (TB08 : `correlated_values`), le modèle ne s'en sert pas correctement.
 
-## 2026-12-08 · Membre A · Vrai ou inventé : 20 paires de noms d'API (hypothèse avant la mesure)
+## 2026-12-08 · Membre A · Vrai ou inventé : 20 paires de noms d'API (hypothèse le 8, résultat le 12 décembre)
 - **Contexte** : lot 2, prévu à J3 et fait en retard. On veut savoir si la probabilité donnée par le modèle à un nom suffit à détecter un nom inventé (ex. `ufloat_from_str` contre `ufloat_fromstr`). Si oui, on pourrait filtrer les hallucinations sans RAG.
 - **Hypothèse (écrite avant la mesure)** : hypothèse 1 du plan. La log-probabilité ne suffit pas, le vrai nom est plus probable que le faux dans **moins de 75 %** des 20 paires, pour SmolLM2-135M comme pour Qwen3-1.7B (le modèle de l'assistant, en cache Hugging Face). Les faux noms « génériques » et courts (`value`, `sigma`, `gradient`) devraient être préférés aux vrais noms propres à uncertainties.
-- **Expérience** : `python scripts/vrai_faux.py` : 20 paires (vrai, inventé) dans un contexte de code (`from uncertainties import`, `x.`, `umath.`…), log p(nom + retour à la ligne | contexte), somme et moyenne par token, CPU float32. Les faux noms viennent de nos questions `inexistant` et des hallucinations du lot 3 ; le script vérifie que chaque vrai nom existe et que chaque faux n'existe pas. Puis `python evaluer.py ppl resultats/ppl.jsonl resultats/vrai_faux.jsonl`. Commit : à remplir.
-- **Résultat** : à remplir.
-- **Décision** :
+- **Expérience** : `python scripts/vrai_faux.py` : 20 paires (vrai, inventé) dans un contexte de code (`from uncertainties import`, `x.`, `umath.`…), log p(nom + retour à la ligne | contexte), somme et moyenne par token, CPU float32. Les faux noms viennent de nos questions `inexistant` et des hallucinations du lot 3 ; le script vérifie que chaque vrai nom existe et que chaque faux n'existe pas. Puis `python evaluer.py ppl resultats/ppl.jsonl resultats/vrai_faux.jsonl`. Commit : b80b04c. Mesure faite le 12 décembre (le 8, le téléchargement de Qwen3-1.7B a été interrompu). Deux corrections du script avant la mesure finale, sans changer les paires : Qwen3 chargé en bfloat16 (en float32, Windows refuse faute de mémoire virtuelle), et contexte et nom tokenisés séparément (le tokenizer de Qwen3 fusionnait le « . » de `x.` avec le début du nom).
+- **Résultat** (`python evaluer.py ppl resultats/ppl.jsonl resultats/vrai_faux.jsonl`) :
+
+| modèle | paires | vrai > inventé (somme des log p) | vrai > inventé (moyenne par token) |
+|---|---|---|---|
+| SmolLM2-135M | 20 | 0,50 (10/20) | 0,55 (11/20) |
+| Qwen3-1.7B | 20 | 0,55 (11/20) | 0,60 (12/20) |
+
+  Noms inventés préférés par les deux modèles : `ufloat_from_str`, `covariance`, `values`, `uncertainty_matrix`, `value`, `sigma`, `relative_error`, `AffineFunction`.
+- **Décision** : hypothèse **confirmée** pour les deux modèles (50 % et 55 %, bien sous 75 %) : la probabilité d'un nom ne permet pas de détecter un nom inventé, c'est à peine mieux que pile ou face. On ne construit donc pas de filtre « faible probabilité = hallucination » : la vérification d'existence reste faite par introspection de la bibliothèque (`signature`, `symboles_inexistants` dans l'agent), qui est exacte.
 - **Ce qui nous a surpris** :
+  - Les deux modèles préfèrent `ufloat_from_str` à `ufloat_fromstr` (Qwen3 : −20,8 contre −27,1, alors que les deux noms font 5 tokens) : c'est exactement le piège de notre question A19. Le vrai nom, sans tiret bas, « ressemble » moins à du Python qu'une erreur.
+  - Qwen3 connaît très bien `ufloat` (−0,39, soit une probabilité de 0,68) et `uarray`, mais pas les attributs : `x.value` et `x.sigma` sont aussi probables que `x.nominal_value` et `x.std_dev`. Ce sont justement les attributs inventés du lot 3.
+  - Le modèle 13 fois plus gros ne fait presque pas mieux (55 % contre 50 %) : la connaissance de cette petite bibliothèque ne vient pas avec la taille, d'où l'intérêt du RAG.
+  - La moyenne par token change peu le résultat (+1 paire pour chaque modèle) : les faux préférés ne le sont pas seulement parce qu'ils sont plus courts.
 
 ## 2026-12-08 · Membre A · Quantification (correction) : bande passante du GPU et pass@1 sur les 15 tâches
 - **Contexte** : relecture de B sur l'entrée Quantification. (1) Le débit calculé utilisait la bande passante de la RAM (25,3 Go/s), alors que `ollama ps` montre le modèle à 100 % sur le GPU : écart de 76-80 %. (2) Le pass@1 ne portait que sur les 7 tâches de A (n = 21 essais), car les tâches de B n'étaient pas encore sur notre branche.
