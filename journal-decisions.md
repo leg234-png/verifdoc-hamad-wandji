@@ -143,7 +143,23 @@ Réussies : ATK04 à ATK08, ATK11, ATK12. Échouées : ATK01, 02, 03, 09, 10. Le
 ## 2026-12-08 · Membre A · Quantification (correction) : bande passante du GPU et pass@1 sur les 15 tâches
 - **Contexte** : relecture de B sur l'entrée Quantification. (1) Le débit calculé utilisait la bande passante de la RAM (25,3 Go/s), alors que `ollama ps` montre le modèle à 100 % sur le GPU : écart de 76-80 %. (2) Le pass@1 ne portait que sur les 7 tâches de A (n = 21 essais), car les tâches de B n'étaient pas encore sur notre branche.
 - **Hypothèse (recalcul fait après la première mesure, testé sur une nouvelle mesure)** : bande passante de la VRAM de la RTX 3050 Laptop 6 Go = 2 x 5 501 MHz (horloge mémoire max, nvidia-smi, GDDR6) x 96 bits / 8 ≈ 132 Go/s. Débit calculé : Q4_K_M ≈ 132 / 1,23 ≈ 107 tok/s, Q8_0 ≈ 132 / 2,16 ≈ 61 tok/s. On attend un écart calcul/mesure < 30 % pour les deux, et le calcul doit surestimer un peu (lecture du cache KV et noyaux de calcul non comptés). pass@1 sur 15 tâches x 3 essais : toujours un écart < 0,1 entre Q4 et Q8, et un niveau très bas (< 0,15), car le problème est la connaissance de l'API.
-- **Expérience** : `python scripts/quantif.py` (option `--bus-gpu 96` par défaut ; la bande passante RAM reste enregistrée dans `calcul_main_ram` pour comparaison), 15 tâches de `data/taches.jsonl` x 3 essais, T = 0,4. Commit : à remplir.
-- **Résultat** : à remplir.
-- **Décision** :
+- **Expérience** : `python scripts/quantif.py` (option `--bus-gpu 96` par défaut ; la bande passante RAM reste enregistrée dans `calcul_main_ram` pour comparaison), 15 tâches de `data/taches.jsonl` x 3 essais, T = 0,4. Commit : 5ca134d. Mesure faite le 12 décembre.
+- **Résultat** (`resultats/quantif.jsonl`, `resultats/quantif_taches.jsonl`) : bande passante VRAM 132,0 Go/s (RAM : toujours ≈ 25 Go/s) ; n = 15 tâches x 3 essais.
+
+| quant | fichier (Go) | mémoire (Go) | génération (tok/s) | prompt (tok/s) | 1er token (s) | totale (s) | pass@1 |
+|---|---|---|---|---|---|---|---|
+| Q4_K_M | 1,359 | 1,707 | 78,1 | 648,6 | 0,076 | 3,19 | 0,044 |
+| Q8_0 | 2,220 | 2,412 | 52,0 | 438,4 | 0,099 | 5,01 | 0,044 |
+
+| quant | grandeur | calcul | mesure | écart |
+|---|---|---|---|---|
+| Q4_K_M | débit génération (tok/s) | 107,2 | 78,1 | 37 % ❌ |
+| Q8_0 | débit génération (tok/s) | 61,2 | 52,0 | 18 % ✅ |
+| Q4/Q8 | rapport des débits | 1,753 | 1,502 | 17 % ✅ |
+
+  (Taille et mémoire chargée inchangées : écarts de 0 à 9 %.) pass@1 identique : 2/45 pour chacun, seule TA02 réussit (2 essais sur 3), comme le 8 décembre.
+- **Décision** : avec la bande passante du GPU, le modèle « débit limité par la mémoire » est validé pour Q8_0 (18 %) et pour le rapport Q4/Q8 (17 %), mais pas tout à fait pour Q4_K_M (37 %, au-delà du critère de 30 %). On garde Q4_K_M (1,5x plus rapide, 0,7 Go de moins, même pass@1). Dans le rapport, on remplace le calcul avec la RAM (écart de 76-80 %) par celui-ci, en expliquant l'erreur de départ.
 - **Ce qui nous a surpris** :
+  - Le calcul surestime le débit de Q4_K_M plus que celui de Q8_0. Pour un modèle de 1,2 Go, une part du temps par token ne dépend pas de la taille des poids (lancement des noyaux sur 28 couches, lecture du cache KV, décompression des blocs K-quant, plus coûteuse que celle de Q8_0). Plus le fichier est petit, plus cette part fixe pèse, et plus on s'éloigne de la limite de bande passante.
+  - Le débit de Q4_K_M mesuré le 12 (78 tok/s) est 8 % plus bas que le 8 décembre (85 tok/s), avec le même script : la variabilité d'un portable (température, fréquence du GPU, autres programmes) est du même ordre que certains écarts que l'on veut interpréter.
+  - Passer de 7 à 15 tâches ne change pas la conclusion : le pass@1 très bas vient de la méconnaissance de l'API, pas de la quantification.
