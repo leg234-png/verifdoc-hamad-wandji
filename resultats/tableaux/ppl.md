@@ -6,3 +6,10 @@
 | SmolLM2-135M | docstrings | 13375 | 2.256 | 9.540 |
 | SmolLM2-135M | exemples_doc | 3785 | 1.364 | 3.911 |
 | SmolLM2-135M | francais | 7831 | 3.080 | 21.749 |
+
+## Le modèle préfère-t-il le vrai nom d'API au nom inventé ?
+
+| modèle | paires | taux vrai > inventé |
+|---|---|---|
+| Qwen3-1.7B | 20 | 0.550 |
+| SmolLM2-135M | 20 | 0.500 |

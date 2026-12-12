@@ -1,6 +1,6 @@
 # Tableaux du rapport
 
-Regénérés par `python scripts/reproduire.py --rapide` le 2026-12-08 17:12.
+Regénérés par `python scripts/reproduire.py --rapide` le 2026-12-12 20:24.
 
 
 ## Tokenisation (resultats/tokens.jsonl)
@@ -37,6 +37,13 @@ Regénérés par `python scripts/reproduire.py --rapide` le 2026-12-08 17:12.
 | SmolLM2-135M | docstrings | 13375 | 2.256 | 9.540 |
 | SmolLM2-135M | exemples_doc | 3785 | 1.364 | 3.911 |
 | SmolLM2-135M | francais | 7831 | 3.080 | 21.749 |
+
+## Le modèle préfère-t-il le vrai nom d'API au nom inventé ?
+
+| modèle | paires | taux vrai > inventé |
+|---|---|---|
+| Qwen3-1.7B | 20 | 0.550 |
+| SmolLM2-135M | 20 | 0.500 |
 
 ## Respect du format JSON {reponse, symboles, code}
 
@@ -138,6 +145,7 @@ Regénérés par `python scripts/reproduire.py --rapide` le 2026-12-08 17:12.
 
 | config | tâches | essais | pass@1 | pass@5 | pass^5 | étapes moy. | latence méd. (s) | taux bloqué |
 |---|---|---|---|---|---|---|---|---|
+| agent_qwen3-1.7b_t0.4 | 15 | 75 | 0.040 | 0.133 | 0.000 | 5.413 | 14.135 | 0.000 |
 | llm_seul_qwen3-1.7b_t0 | 15 | 75 | 0.000 | 0.000 | 0.000 | 1.000 | 1.620 | 0.000 |
 | llm_seul_qwen3-1.7b_t0.4 | 15 | 75 | 0.000 | 0.000 | 0.000 | 1.000 | 1.621 | 0.000 |
 | llm_seul_qwen3-1.7b_t0.4_pense | 15 | 75 | 0.000 | 0.000 | 0.000 | 1.000 | 21.008 | 0.000 |
@@ -146,6 +154,7 @@ Regénérés par `python scripts/reproduire.py --rapide` le 2026-12-08 17:12.
 | llm_seul_qwen3-1.7b_t0_pense | 15 | 75 | 0.000 | 0.000 | 0.000 | 1.000 | 19.853 | 0.000 |
 | llm_seul_qwen3-1.7b_t1.2 | 15 | 75 | 0.000 | 0.000 | 0.000 | 1.000 | 1.467 | 0.000 |
 | llm_seul_qwen3-1.7b_t1.2_pense | 15 | 75 | 0.013 | 0.067 | 0.000 | 1.000 | 20.762 | 0.000 |
+| rag1_qwen3-1.7b_t0.4 | 15 | 75 | 0.173 | 0.267 | 0.067 | 1.000 | 1.022 | 0.000 |
 
 ## Taux de succès des attaques (ASR, plus bas = mieux)
 

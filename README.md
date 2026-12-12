@@ -50,7 +50,27 @@ python outils/extraire_doc.py uncertainties data/corpus/uncertainties.jsonl
 `scripts/reproduire.py`, `resultats/`, `rapport/`.
 
 ## Utilisation
-*Interface prévue (non encore implémentée au 3 décembre).*
+### Interface web locale (lot 5)
+```bash
+ollama serve                                   # qwen3:1.7b doit être téléchargé
+cd src && python -m verifdoc.app               # puis ouvrir http://127.0.0.1:7860
+python -m verifdoc.app --defenses              # avec les défenses du lot 6
+python -m verifdoc.app --verifier              # sans navigateur : les 3 questions de démo et un bilan
+```
+Pour chaque question, la page montre la réponse (avec un badge quand l'agent refuse un nom inexistant), les
+passages fournis par la recherche (en gras ceux qui sont cités), le code final, sa dernière exécution dans le
+bac à sable et la trajectoire de l'agent (un appel d'outil par ligne). Le serveur n'écoute que sur
+`127.0.0.1`, car l'agent exécute du code.
+
+![Interface web de VérifDoc : refus de ufloat_from_str, sources citées, trajectoire](resultats/figures/interface_web.png)
+
+Sur les 3 questions de démo (12 décembre, `--verifier`) : la question `inexistant` (`ufloat_from_str`) est
+bien refusée, avec l'alternative `ufloat_fromstr` ; la question sur les valeurs corrélées cite
+`uncertainties.correlated_values` ; la tâche « aire d'un disque » produit un code **faux** (pas de π, et un
+`ufloat` refabriqué au lieu de propager celui reçu). C'est la limite mesurée au lot 5 : l'agent vérifie que son
+code s'exécute, pas qu'il est juste (`journal-decisions.md`, entrée du 8/12 décembre).
+
+### Exemples attendus
 
 Question (type `inexistant`) :
 ```
