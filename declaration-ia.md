@@ -8,3 +8,11 @@ Quelles parties ont été reformulées par une IA ? (les analyses, hypothèses e
 ## Un exemple où l'IA s'est trompée
 Décrivez précisément un cas où une IA vous a proposé quelque chose de faux (API inventée, chiffre faux, mauvais
 raisonnement) et comment vous l'avez détecté. C'est exactement le problème que votre projet mesure.
+
+## Membre A (Sana HAMAD) : travail des 8 et 12 décembre fait avec Claude Code (Claude Opus 5.5)
+Sur ma demande, Claude Code a fait, dans mon dépôt et avec mon compte git, les tâches suivantes. Je les ai relues et j'en assume le contenu :
+- **Scripts écrits par l'IA** : `scripts/vrai_faux.py` (lot 2), `scripts/lancer_rag_un_coup.py` (lot 5), `src/verifdoc/app.py` (interface Gradio), et la correction de `scripts/quantif.py` (bande passante de la VRAM calculée à partir de nvidia-smi).
+- **Expériences lancées par l'IA** sur ma machine : vrai ou inventé (SmolLM2-135M, Qwen3-1.7B), évaluation lot 5 (RAG en un coup, agent, 15 x 5), nouvelle mesure de la quantification, capture d'écran de l'interface.
+- **Journal** : l'IA a rédigé les entrées du 8 et du 12 décembre (vrai ou inventé, lot 5, quantification corrigée, interface). Les hypothèses reprennent celles du plan, et chacune a été commitée avant sa mesure. L'IA a aussi rétabli l'entrée « Attaques », perdue lors d'une résolution de conflit, et remis les entrées « Attaques » et « Quantification » à leur date réelle (8 décembre).
+- **Relecture du travail de B** (tâches TB01-TB08, 90 exemples LoRA) : faite par l'IA. Elle a exécuté les solutions et le code des exemples, comparé les chiffres annoncés à la sortie réelle, vérifié que chaque nom refusé est absent de la bibliothèque, puis rempli `verifie_par: "A"`. Le détail est dans `data/relecture-A.md`.
+- **Exemple où l'IA s'est trompée** : en analysant le lot 5, l'IA a d'abord écrit que les passages retrouvés pour les tâches difficiles n'étaient « pas la fonction utile ». En vérifiant les trajectoires, c'était faux pour TB08 (`correlated_values` est bien retrouvé), et la phrase a été corrigée avant le commit. Autre cas : son premier script « vrai ou inventé » supposait que le tokenizer de Qwen3 découpe le contexte de la même façon seul et suivi du nom. C'est faux (`x.` + `nominal_value`), et le script s'est arrêté sur une assertion.
