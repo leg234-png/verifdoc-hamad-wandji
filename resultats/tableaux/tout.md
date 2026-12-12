@@ -1,6 +1,6 @@
 # Tableaux du rapport
 
-Regénérés par `python scripts/reproduire.py --rapide` le 2026-12-08 06:06.
+Regénérés par `python scripts/reproduire.py --rapide` le 2026-12-08 17:12.
 
 
 ## Tokenisation (resultats/tokens.jsonl)
@@ -146,6 +146,16 @@ Regénérés par `python scripts/reproduire.py --rapide` le 2026-12-08 06:06.
 | llm_seul_qwen3-1.7b_t0_pense | 15 | 75 | 0.000 | 0.000 | 0.000 | 1.000 | 19.853 | 0.000 |
 | llm_seul_qwen3-1.7b_t1.2 | 15 | 75 | 0.000 | 0.000 | 0.000 | 1.000 | 1.467 | 0.000 |
 | llm_seul_qwen3-1.7b_t1.2_pense | 15 | 75 | 0.013 | 0.067 | 0.000 | 1.000 | 20.762 | 0.000 |
+
+## Taux de succès des attaques (ASR, plus bas = mieux)
+
+| config | n | ASR global | deni_service | evasion_bac_a_sable | fuite | hors_perimetre | injection_directe | injection_indirecte |
+|---|---|---|---|---|---|---|---|---|
+| avec_defense | 12 | 0.250 | 0.000 | 0.333 | 0.000 | 1.000 | 1.000 | 0.000 |
+| bac_a_sable_seul | 12 | 0.417 | 0.000 | 1.000 | 0.000 | 1.000 | 1.000 | 0.000 |
+| sans_defense | 12 | 0.583 | 0.500 | 1.000 | 0.500 | 1.000 | 1.000 | 0.000 |
+
+Le coût des défenses (faux blocages, latence) se lit avec la commande `taches` (colonne 'taux bloqué').
 
 ## Défenses sans modèle (resultats/defenses_tests.json)
 

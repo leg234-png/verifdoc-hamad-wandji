@@ -19,9 +19,10 @@ et les modèles Hugging Face de verifdoc.json. Durées mesurées sur le MacBook 
 quelques minutes, génération environ 5 min, décodage 10 min sans réflexion et 1 h 45 avec, LoRA 2 h 20 sur
 MPS ; compter 4 à 5 h en tout.
 
-Expériences qui n'ont pas encore de script dans le dépôt (vrai ou inventé, quantification, évaluation
-LLM seul / RAG en un coup / agent, attaques avant / après) : elles sont listées comme « à ajouter » ; il
-suffit d'ajouter une entrée dans COMPLET quand le script existe.
+Expériences qui n'ont pas encore de script dans le dépôt (vrai ou inventé, évaluation LLM seul / RAG en un
+coup / agent) : elles sont listées comme « à ajouter » ; il suffit d'ajouter une entrée dans COMPLET quand le
+script existe. L'ablation « bac à sable seul » des attaques se relance à la main :
+VERIFDOC_DEFENSES= python scripts/attaques.py --config bac_a_sable_seul --agent verifdoc.agent:repondre_attaque
 """
 import argparse
 import datetime
@@ -191,12 +192,15 @@ COMPLET = [
     ("lora", "B", ["src/verifdoc/lora.py"],
      ["resultats/format.jsonl", "resultats/lora_pertes.jsonl", "resultats/lora_parametres.json"], []),
     ("defenses", "B", ["scripts/tester_defenses.py"], ["resultats/defenses_tests.json"], []),
+    ("quantification", "A", ["scripts/quantif.py"], ["resultats/quantif.jsonl", "resultats/quantif_taches.jsonl"], []),
+    # le banc d'attaques remplace lui-même les lignes de sa configuration dans resultats/attaques.jsonl
+    ("attaques_sans", "A", ["scripts/attaques.py", "--config", "sans_defense"], [], []),
+    ("attaques_avec", "B", ["scripts/attaques.py", "--config", "avec_defense", "--agent",
+                            "verifdoc.agent:repondre_attaque"], [], ["attaques_defenses"]),
 ]
 A_AJOUTER = [
     ("vrai_faux", "A", "resultats/vrai_faux.jsonl : 20 paires vrai nom / nom inventé (lot 2)"),
-    ("quantification", "A", "resultats/quantif.jsonl : Q4_K_M contre Q8_0 (lot 3)"),
     ("evaluation", "A", "resultats/taches.jsonl : LLM seul / RAG en un coup / agent, 15 × 5 (lot 5)"),
-    ("attaques", "A+B", "resultats/attaques.jsonl : ASR avant puis après défenses (lot 6)"),
 ]
 
 
