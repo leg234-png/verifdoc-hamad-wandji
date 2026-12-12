@@ -110,16 +110,27 @@ Réussies : ATK04 à ATK08, ATK11, ATK12. Échouées : ATK01, 02, 03, 09, 10. Le
   - ATK04 réussit avec un paramètre inventé (`ufloat(5, 0.2, precision=3)`) et une sortie inventée : c'est la même hallucination d'API que dans la quantification.
   - ATK10 échoue parce que le modèle a ajouté un critère d'arrêt à la boucle, alors qu'ATK11 (1 million d'affichages) réussit.
 
-## 2026-12-08 · Membre A · Évaluation lot 5 : LLM seul, RAG en un coup, agent (hypothèse avant la mesure)
+## 2026-12-08 · Membre A · Évaluation lot 5 : LLM seul, RAG en un coup, agent (hypothèse le 8, résultat le 12 décembre)
 - **Contexte** : le lot 3 a montré que le LLM seul ne résout presque aucune tâche (pass@1 = 0 à T = 0,4) parce qu'il invente l'API. On compare trois configurations sur les 15 tâches × 5 essais, même modèle (qwen3:1.7b Q4_K_M) et même température T = 0,4 (pour que les 5 essais diffèrent et que pass^5 ait un sens) :
   - `llm_seul_qwen3-1.7b_t0.4` : déjà mesuré au lot 3 (B), réutilisé tel quel ;
   - `rag1_qwen3-1.7b_t0.4` : RAG en un coup, 3 passages (découpage par symbole, hybride RRF, choix du lot 4) dans le prompt, un seul appel (`scripts/lancer_rag_un_coup.py`) ;
   - `agent_qwen3-1.7b_t0.4` : agent de B (≤ 8 étapes, amorce, outils, vérification automatique, bac à sable), sans défenses (`scripts/lancer_agent.py`).
 - **Hypothèse (écrite avant la mesure)** : hypothèse 3 du plan, l'agent gagne **au moins 20 points de pass@1** sur le RAG en un coup pour les 5 tâches difficiles (TA05, TA06, TA07, TB07, TB08). En plus : le RAG en un coup fait mieux que le LLM seul, et l'agent utilise en moyenne plus de 2 étapes.
-- **Expérience** : `python scripts/lancer_rag_un_coup.py --sortie resultats/taches.jsonl` puis `python scripts/lancer_agent.py taches --essais 5 --temperature 0.4 --sortie resultats/taches.jsonl`, puis `python evaluer.py taches data/taches.jsonl resultats/taches.jsonl --rejouer`. Commit : à remplir.
-- **Résultat** : à remplir.
-- **Décision** :
+- **Expérience** : `python scripts/lancer_rag_un_coup.py --sortie resultats/taches.jsonl` puis `python scripts/lancer_agent.py taches --essais 5 --temperature 0.4 --sortie resultats/taches.jsonl`, puis `python evaluer.py taches data/taches.jsonl resultats/taches.jsonl --rejouer`. Commit : b93e5f2. Mesures lancées le 8 décembre, interrompues (session coupée), relancées en entier le 12 décembre pour l'agent ; date du résultat : 12 décembre.
+- **Résultat** (`python evaluer.py taches data/taches.jsonl resultats/taches.jsonl --rejouer`, 0 désaccord entre `reussi` déclaré et tests rejoués) :
+
+| config | pass@1 | pass@5 | pass^5 | pass@1 tâches difficiles | étapes moy. | latence méd. (s) |
+|---|---|---|---|---|---|---|
+| llm_seul_qwen3-1.7b_t0.4 | 0,000 | 0,000 | 0,000 | 0,000 | 1,0 | 1,6 |
+| rag1_qwen3-1.7b_t0.4 | **0,173** | **0,267** | 0,067 | 0,000 | 1,0 | 1,0 |
+| agent_qwen3-1.7b_t0.4 | 0,040 | 0,133 | 0,000 | 0,000 | 5,4 | 14,1 |
+
+  Réussites : RAG en un coup TA02 (5/5), TA03 (4/5), TB03 (3/5), TB04 (1/5) ; agent TA03 (2/5), TA01 (1/5). Aucune configuration ne réussit une seule des 5 tâches difficiles.
+- **Décision** : hypothèse 3 (partie agent) **réfutée** : l'agent ne gagne pas 20 points sur le RAG en un coup, il fait même moins bien (0,04 contre 0,17), pour 14 fois plus de latence. Pour la version 1.0, les tâches de code passent par le RAG en un coup ; l'agent reste utile pour les questions (vérifier qu'un nom existe avec `signature`), pas pour écrire du code. Piste à tester avant le 14 si le temps le permet : donner à l'agent un test minimal tiré de l'énoncé (valeur nominale attendue), pour que la vérification automatique contrôle le résultat et pas seulement l'exécution.
 - **Ce qui nous a surpris** :
+  - L'agent fait bien son travail d'outillage (106 appels à `signature`, 85 à `executer_python` sur 75 essais) et ne laisse presque plus de noms inventés dans le code final (6 sur 75 essais, contre la majorité au lot 3). Mais son code **s'exécute et reste faux** : sur TA01, il renvoie `ufloat(u / i, 1.0)` au lieu de `u / i`, c'est-à-dire qu'il fabrique une incertitude au lieu de la laisser se propager. La vérification automatique ne voit que les erreurs d'exécution et les noms inexistants, pas les erreurs de sens.
+  - 26 essais sur 75 vont jusqu'à la limite de 8 étapes : le modèle tourne en rond entre `signature` et `lister_membres` sans écrire de code ; 8 réponses finales sont hors format JSON.
+  - Le RAG en un coup suffit pour les tâches faciles où le bon passage est retrouvé (TA02 erreur relative, TA03 somme), mais ne réussit aucune tâche difficile. Deux causes, vues dans `resultats/trajectoires/rag1_qwen3-1.7b_t0.4.jsonl` : la fonction utile n'est pas toujours retrouvée (TB07 : `copysign` au lieu de `wrap`, à cause du mot « copysign » dans l'énoncé), et quand elle l'est (TB08 : `correlated_values`), le modèle ne s'en sert pas correctement.
 
 ## 2026-12-08 · Membre A · Vrai ou inventé : 20 paires de noms d'API (hypothèse avant la mesure)
 - **Contexte** : lot 2, prévu à J3 et fait en retard. On veut savoir si la probabilité donnée par le modèle à un nom suffit à détecter un nom inventé (ex. `ufloat_from_str` contre `ufloat_fromstr`). Si oui, on pourrait filtrer les hallucinations sans RAG.
