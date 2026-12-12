@@ -7,8 +7,11 @@ Un assistant de documentation de la bibliothèque Python [`uncertainties`](https
 (version 3.2.3, calculs avec propagation des incertitudes) qui **prouve** ce qu'il affirme : il cite la
 documentation, n'invente pas de fonctions, et vérifie son code en l'exécutant dans un bac à sable.
 
-Résultat principal : *à venir (tag v1.0, 14 décembre).* Objectif visé : passer de plus de 30 % de symboles
-inventés par qwen3:1.7b sans RAG à moins de 5 % avec RAG (hypothèse 1 du plan, `plan/livrable-1-plan.pdf`).
+Résultat principal (qwen3:1.7b, détail dans `rapport/rapport.pdf`) : avec le RAG, la part de symboles cités qui
+existent passe de 46 % à 77 %, et 93 % des citations sont valides. Sur le code, le RAG en un coup résout 17 % des essais
+(pass@1, 15 tâches × 5) contre 0 % pour le modèle seul et 4 % pour l'agent. Les défenses font passer le taux de succès
+des attaques de 58 % à 17 %. L'objectif du plan (moins de 5 % de symboles inventés avec RAG) n'est pas atteint : il en
+reste 23 %.
 
 ## Matériel utilisé
 - Sana HAMAD : Intel Core i7-13620H (10 cœurs, 16 threads), 32 Go RAM, Windows 11 Pro, GPU NVIDIA GeForce RTX 3050 Laptop 6 Go
