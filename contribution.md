@@ -15,11 +15,18 @@ membre complète le reste à la fin du projet (J11), et note au journal tout cha
   - lot 5 : évaluation LLM seul / RAG / agent ; interface web (`src/verifdoc/app.py`) ;
   - lot 6 : modèle de menace et 10 attaques ;
   - lot 7 : analyse d'erreurs, recommandation et rapport (avec B).
-- Fichiers et fonctions que j'ai écrits (chemins) : *à compléter à J11*
-- Questions et tâches que j'ai rédigées (identifiants) / que j'ai vérifiées : *à compléter à J11*
-- Une décision du journal que j'ai portée, et pourquoi : *à compléter à J11*
-- Une chose que je referais autrement : *à compléter à J11*
-- Part estimée du travail total : .. %
+- Fichiers et fonctions que j'ai écrits (chemins, d'après mes commits) :
+  - corpus : `outils/completer_corpus.py`, `data/corpus/guide.jsonl`, `data/SOURCES.md` ;
+  - données : `scripts/verifier_donnees.py`, `outils/generer_lora_A.py`, `data/lora/train_A.jsonl`, `test_A.jsonl`, `data/relecture-A.md` ;
+  - lot 2 : `scripts/tokenisation.py`, `scripts/vrai_faux.py` ; lot 3 : `scripts/quantif.py` ;
+  - lot 4 : `src/verifdoc/rag.py` (`decouper_par_symbole`, `decouper_par_fenetre`, `BM25`, `EncodeurE5`, `Index.rechercher`), `scripts/recherche.py`, `scripts/experience_k.py` ;
+  - lot 5 : `scripts/lancer_rag_un_coup.py`, `src/verifdoc/app.py` ; lot 6 : `scripts/attaques.py`, `data/attaques.jsonl`, `data/attaques/` (docs piégées, modèle de menace) ;
+  - lot 7 : `rapport/rapport.md`, `outils/generer_rapport.py` (avec B pour l'analyse et la recommandation).
+  - Une partie de ce code a été écrite avec Claude Code : le détail est dans `declaration-ia.md`.
+- Questions et tâches que j'ai rédigées (identifiants) / que j'ai vérifiées : rédigées A01-A20, TA01-TA07, LoRA LA (75 + 15) ; vérifiées B01-B20, TB01-TB08, et les 90 exemples LoRA de B.
+- Une décision du journal que j'ai portée, et pourquoi : *à compléter par Sana*
+- Une chose que je referais autrement : *à compléter par Sana*
+- Part estimée du travail total : *à compléter par Sana* %
 
 ## Membre B : Emmanuel WANDJI
 - Lots dont j'étais responsable (prévu) :
