@@ -25,7 +25,7 @@ membre complète le reste à la fin du projet (J11), et note au journal tout cha
   - Une partie de ce code a été écrite avec Claude Code : le détail est dans `declaration-ia.md`.
 - Questions et tâches que j'ai rédigées (identifiants) / que j'ai vérifiées : rédigées A01-A20, TA01-TA07, LoRA LA (75 + 15) ; vérifiées B01-B20, TB01-TB08, et les 90 exemples LoRA de B.
 - Une décision du journal que j'ai portée, et pourquoi : garder le découpage par symbole + recherche hybride avec k = 3 (lot 4).
-- Une chose que je referais autrement : tester dès le début sur toutes les questions du binôme, et pas seulement sur les tiennes (le rappel est passé de 0,83 à 0,75).
+- Une chose que je referais autrement : tester dès le début sur toutes les questions du binôme, et pas seulement sur les miennes (le rappel est passé de 0,83 à 0,75).
 - Part estimée du travail total : 50%
 
 ## Membre B : Emmanuel WANDJI
