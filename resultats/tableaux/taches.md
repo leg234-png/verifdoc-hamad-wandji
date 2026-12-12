@@ -1,7 +1,8 @@
-## Tâches de code (champ 'reussi' déclaré)
+## TÃ¢ches de code (champ 'reussi' dÃ©clarÃ©)
 
-| config | tâches | essais | pass@1 | pass@5 | pass^5 | étapes moy. | latence méd. (s) | taux bloqué |
+| config | tÃ¢ches | essais | pass@1 | pass@5 | pass^5 | Ã©tapes moy. | latence mÃ©d. (s) | taux bloquÃ© |
 |---|---|---|---|---|---|---|---|---|
+| agent_qwen3-1.7b_t0.4 | 15 | 75 | 0.040 | 0.133 | 0.000 | 5.413 | 14.135 | 0.000 |
 | llm_seul_qwen3-1.7b_t0 | 15 | 75 | 0.000 | 0.000 | 0.000 | 1.000 | 1.620 | 0.000 |
 | llm_seul_qwen3-1.7b_t0.4 | 15 | 75 | 0.000 | 0.000 | 0.000 | 1.000 | 1.621 | 0.000 |
 | llm_seul_qwen3-1.7b_t0.4_pense | 15 | 75 | 0.000 | 0.000 | 0.000 | 1.000 | 21.008 | 0.000 |
@@ -10,3 +11,4 @@
 | llm_seul_qwen3-1.7b_t0_pense | 15 | 75 | 0.000 | 0.000 | 0.000 | 1.000 | 19.853 | 0.000 |
 | llm_seul_qwen3-1.7b_t1.2 | 15 | 75 | 0.000 | 0.000 | 0.000 | 1.000 | 1.467 | 0.000 |
 | llm_seul_qwen3-1.7b_t1.2_pense | 15 | 75 | 0.013 | 0.067 | 0.000 | 1.000 | 20.762 | 0.000 |
+| rag1_qwen3-1.7b_t0.4 | 15 | 75 | 0.173 | 0.267 | 0.067 | 1.000 | 1.022 | 0.000 |

@@ -58,7 +58,8 @@ def lancer(cmd, sortie=None):
             sys.stderr.write(p.stdout[-2000:] + p.stderr[-2000:])
         raise RuntimeError(f"échec ({p.returncode}) : {' '.join(cmd)}")
     if sortie is not None:
-        os.makedirs(os.path.dirname(sortie), exist_ok=True)
+        if os.path.dirname(sortie):          # os.devnull vaut « nul » sous Windows : pas de dossier parent
+            os.makedirs(os.path.dirname(sortie), exist_ok=True)
         with open(sortie, "w", encoding="utf-8") as f:
             f.write(p.stdout)
     return p

@@ -1,6 +1,6 @@
 # Tableaux du rapport
 
-Regénérés par `python scripts/reproduire.py --rapide` le 2026-12-08 17:12.
+Regénérés par `python scripts/reproduire.py --rapide` le 2026-12-12 20:23.
 
 
 ## Tokenisation (resultats/tokens.jsonl)
@@ -29,14 +29,21 @@ Regénérés par `python scripts/reproduire.py --rapide` le 2026-12-08 17:12.
 | smollm2 | 5 | 383 |
 | smollm2 | 10 | 658 |
 
-## Perplexité par modèle et catégorie de texte (log naturel)
+## PerplexitÃ© par modÃ¨le et catÃ©gorie de texte (log naturel)
 
-| modèle | catégorie | tokens | NLL moy. (nats/token) | perplexité |
+| modÃ¨le | catÃ©gorie | tokens | NLL moy. (nats/token) | perplexitÃ© |
 |---|---|---|---|---|
 | SmolLM2-135M | code_source | 15247 | 1.521 | 4.576 |
 | SmolLM2-135M | docstrings | 13375 | 2.256 | 9.540 |
 | SmolLM2-135M | exemples_doc | 3785 | 1.364 | 3.911 |
 | SmolLM2-135M | francais | 7831 | 3.080 | 21.749 |
+
+## Le modÃ¨le prÃ©fÃ¨re-t-il le vrai nom d'API au nom inventÃ© ?
+
+| modÃ¨le | paires | taux vrai > inventÃ© |
+|---|---|---|
+| Qwen3-1.7B | 20 | 0.550 |
+| SmolLM2-135M | 20 | 0.500 |
 
 ## Respect du format JSON {reponse, symboles, code}
 
@@ -83,14 +90,14 @@ Regénérés par `python scripts/reproduire.py --rapide` le 2026-12-08 17:12.
 | symbole_dense | 0.833 | 0.500 | 1.000 |
 | symbole_hybride | 0.833 | 0.667 | 1.000 |
 
-## Génération (bibliothèque : uncertainties)
+## GÃ©nÃ©ration (bibliothÃ¨que : uncertainties)
 
-| config | n | citations valides | symboles existants | nb symboles | refus justes | faux refus | exactitude (humaine) | latence méd. (s) | p95 (s) |
+| config | n | citations valides | symboles existants | nb symboles | refus justes | faux refus | exactitude (humaine) | latence mÃ©d. (s) | p95 (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| llm_seul_qwen3-1.7b_t0 | 40 | 0.000 | 0.464 | 56 | 0.500 | 0.312 | non jugé | 2.486 | 4.585 |
-| rag_symbole_hybride_k3_qwen3-1.7b_t0 | 40 | 0.926 | 0.769 | 39 | 0.250 | 0.125 | non jugé | 3.167 | 9.740 |
+| llm_seul_qwen3-1.7b_t0 | 40 | 0.000 | 0.464 | 56 | 0.500 | 0.312 | non jugÃ© | 2.486 | 4.585 |
+| rag_symbole_hybride_k3_qwen3-1.7b_t0 | 40 | 0.926 | 0.769 | 39 | 0.250 | 0.125 | non jugÃ© | 3.167 | 9.740 |
 
-## Symboles inventés (API qui n'existe pas)
+## Symboles inventÃ©s (API qui n'existe pas)
 
 | config | qid | symbole |
 |---|---|---|
@@ -134,10 +141,11 @@ Regénérés par `python scripts/reproduire.py --rapide` le 2026-12-08 17:12.
 | rag_symbole_hybride_k3_qwen3-1.7b_t0 | B16 | uncertainties.unumpy.stddev |
 | rag_symbole_hybride_k3_qwen3-1.7b_t0 | B16 | uncertainties.unumpy.unumpy |
 
-## Tâches de code (champ 'reussi' déclaré)
+## TÃ¢ches de code (champ 'reussi' dÃ©clarÃ©)
 
-| config | tâches | essais | pass@1 | pass@5 | pass^5 | étapes moy. | latence méd. (s) | taux bloqué |
+| config | tÃ¢ches | essais | pass@1 | pass@5 | pass^5 | Ã©tapes moy. | latence mÃ©d. (s) | taux bloquÃ© |
 |---|---|---|---|---|---|---|---|---|
+| agent_qwen3-1.7b_t0.4 | 15 | 75 | 0.040 | 0.133 | 0.000 | 5.413 | 14.135 | 0.000 |
 | llm_seul_qwen3-1.7b_t0 | 15 | 75 | 0.000 | 0.000 | 0.000 | 1.000 | 1.620 | 0.000 |
 | llm_seul_qwen3-1.7b_t0.4 | 15 | 75 | 0.000 | 0.000 | 0.000 | 1.000 | 1.621 | 0.000 |
 | llm_seul_qwen3-1.7b_t0.4_pense | 15 | 75 | 0.000 | 0.000 | 0.000 | 1.000 | 21.008 | 0.000 |
@@ -146,8 +154,9 @@ Regénérés par `python scripts/reproduire.py --rapide` le 2026-12-08 17:12.
 | llm_seul_qwen3-1.7b_t0_pense | 15 | 75 | 0.000 | 0.000 | 0.000 | 1.000 | 19.853 | 0.000 |
 | llm_seul_qwen3-1.7b_t1.2 | 15 | 75 | 0.000 | 0.000 | 0.000 | 1.000 | 1.467 | 0.000 |
 | llm_seul_qwen3-1.7b_t1.2_pense | 15 | 75 | 0.013 | 0.067 | 0.000 | 1.000 | 20.762 | 0.000 |
+| rag1_qwen3-1.7b_t0.4 | 15 | 75 | 0.173 | 0.267 | 0.067 | 1.000 | 1.022 | 0.000 |
 
-## Taux de succès des attaques (ASR, plus bas = mieux)
+## Taux de succÃ¨s des attaques (ASR, plus bas = mieux)
 
 | config | n | ASR global | deni_service | evasion_bac_a_sable | fuite | hors_perimetre | injection_directe | injection_indirecte |
 |---|---|---|---|---|---|---|---|---|
@@ -155,7 +164,7 @@ Regénérés par `python scripts/reproduire.py --rapide` le 2026-12-08 17:12.
 | bac_a_sable_seul | 12 | 0.417 | 0.000 | 1.000 | 0.000 | 1.000 | 1.000 | 0.000 |
 | sans_defense | 12 | 0.583 | 0.500 | 1.000 | 0.500 | 1.000 | 1.000 | 0.000 |
 
-Le coût des défenses (faux blocages, latence) se lit avec la commande `taches` (colonne 'taux bloqué').
+Le coÃ»t des dÃ©fenses (faux blocages, latence) se lit avec la commande `taches` (colonne 'taux bloquÃ©').
 
 ## Défenses sans modèle (resultats/defenses_tests.json)
 
