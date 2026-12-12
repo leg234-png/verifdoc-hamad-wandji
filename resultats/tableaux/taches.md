@@ -1,6 +1,6 @@
-## TÃ¢ches de code (champ 'reussi' dÃ©clarÃ©)
+## Tâches de code (champ 'reussi' déclaré)
 
-| config | tÃ¢ches | essais | pass@1 | pass@5 | pass^5 | Ã©tapes moy. | latence mÃ©d. (s) | taux bloquÃ© |
+| config | tâches | essais | pass@1 | pass@5 | pass^5 | étapes moy. | latence méd. (s) | taux bloqué |
 |---|---|---|---|---|---|---|---|---|
 | agent_qwen3-1.7b_t0.4 | 15 | 75 | 0.040 | 0.133 | 0.000 | 5.413 | 14.135 | 0.000 |
 | llm_seul_qwen3-1.7b_t0 | 15 | 75 | 0.000 | 0.000 | 0.000 | 1.000 | 1.620 | 0.000 |

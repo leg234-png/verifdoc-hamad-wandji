@@ -51,8 +51,9 @@ def present(*fichiers):
 
 def lancer(cmd, sortie=None):
     """Lance une commande depuis la racine du dépôt ; écrit sa sortie standard dans `sortie` si demandé."""
-    env = dict(os.environ, PYTHONPATH=os.pathsep.join([chemin("src"), RACINE, os.environ.get("PYTHONPATH", "")]))
-    p = subprocess.run(cmd, cwd=RACINE, env=env, capture_output=sortie is not None, text=True)
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join([chemin("src"), RACINE, os.environ.get("PYTHONPATH", "")]),
+               PYTHONIOENCODING="utf-8")   # sous Windows, sinon la sortie est lue en cp1252 (accents abîmés)
+    p = subprocess.run(cmd, cwd=RACINE, env=env, capture_output=sortie is not None, text=True, encoding="utf-8")
     if p.returncode != 0:
         if sortie is not None:
             sys.stderr.write(p.stdout[-2000:] + p.stderr[-2000:])

@@ -1,11 +1,11 @@
-## GÃ©nÃ©ration (bibliothÃ¨que : uncertainties)
+## Génération (bibliothèque : uncertainties)
 
-| config | n | citations valides | symboles existants | nb symboles | refus justes | faux refus | exactitude (humaine) | latence mÃ©d. (s) | p95 (s) |
+| config | n | citations valides | symboles existants | nb symboles | refus justes | faux refus | exactitude (humaine) | latence méd. (s) | p95 (s) |
 |---|---|---|---|---|---|---|---|---|---|
-| llm_seul_qwen3-1.7b_t0 | 40 | 0.000 | 0.464 | 56 | 0.500 | 0.312 | non jugÃ© | 2.486 | 4.585 |
-| rag_symbole_hybride_k3_qwen3-1.7b_t0 | 40 | 0.926 | 0.769 | 39 | 0.250 | 0.125 | non jugÃ© | 3.167 | 9.740 |
+| llm_seul_qwen3-1.7b_t0 | 40 | 0.000 | 0.464 | 56 | 0.500 | 0.312 | non jugé | 2.486 | 4.585 |
+| rag_symbole_hybride_k3_qwen3-1.7b_t0 | 40 | 0.926 | 0.769 | 39 | 0.250 | 0.125 | non jugé | 3.167 | 9.740 |
 
-## Symboles inventÃ©s (API qui n'existe pas)
+## Symboles inventés (API qui n'existe pas)
 
 | config | qid | symbole |
 |---|---|---|
