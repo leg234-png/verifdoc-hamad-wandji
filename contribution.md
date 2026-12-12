@@ -24,9 +24,9 @@ membre complète le reste à la fin du projet (J11), et note au journal tout cha
   - lot 7 : `rapport/rapport.md`, `outils/generer_rapport.py` (avec B pour l'analyse et la recommandation).
   - Une partie de ce code a été écrite avec Claude Code : le détail est dans `declaration-ia.md`.
 - Questions et tâches que j'ai rédigées (identifiants) / que j'ai vérifiées : rédigées A01-A20, TA01-TA07, LoRA LA (75 + 15) ; vérifiées B01-B20, TB01-TB08, et les 90 exemples LoRA de B.
-- Une décision du journal que j'ai portée, et pourquoi : *à compléter par Sana*
-- Une chose que je referais autrement : *à compléter par Sana*
-- Part estimée du travail total : *à compléter par Sana* %
+- Une décision du journal que j'ai portée, et pourquoi : garder le découpage par symbole + recherche hybride avec k = 3 (lot 4).
+- Une chose que je referais autrement : tester dès le début sur toutes les questions du binôme, et pas seulement sur les tiennes (le rappel est passé de 0,83 à 0,75).
+- Part estimée du travail total : 50%
 
 ## Membre B : Emmanuel WANDJI
 - Lots dont j'étais responsable (prévu) :
@@ -43,6 +43,6 @@ membre complète le reste à la fin du projet (J11), et note au journal tout cha
 - Questions et tâches que j'ai rédigées (identifiants) / que j'ai vérifiées : *à compléter à J11*
 - Une décision du journal que j'ai portée, et pourquoi : *à compléter à J11*
 - Une chose que je referais autrement : *à compléter à J11*
-- Part estimée du travail total : .. %
+- Part estimée du travail total : 50 %
 
-Signé : A (date), B (date). Les deux membres approuvent la répartition ci-dessus.
+Signé : A (12/12/2026), B (date). Les deux membres approuvent la répartition ci-dessus.
